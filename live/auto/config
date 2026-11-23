@@ -1,0 +1,25 @@
+#!/bin/sh
+# Called by "lb config". The options follow the configuration Debian uses for
+# its own live images (live-build's test/rebuild.sh), with these differences:
+# security and point-release updates are included, the image carries no
+# Debian Installer (Calamares installs the system), and Secure Boot support is
+# required rather than optional.
+set -e
+
+# shellcheck source=/dev/null
+. ./identity.env
+
+lb config noauto \
+	--distribution "${DEBIAN_SUITE}" \
+	--architecture amd64 \
+	--archive-areas "main non-free-firmware" \
+	--security true \
+	--updates true \
+	--debian-installer none \
+	--uefi-secure-boot enable \
+	--checksums sha256 \
+	--iso-application "${DISTRO_NAME}" \
+	--iso-publisher "${DISTRO_PUBLISHER}" \
+	--iso-volume "${DISTRO_NAME} ${DISTRO_VERSION}" \
+	--image-name "${DISTRO_ID}-${DISTRO_VERSION}" \
+	"${@}"

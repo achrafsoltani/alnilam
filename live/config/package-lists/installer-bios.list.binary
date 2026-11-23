@@ -1,0 +1,3 @@
+# Package pool on the live medium: the boot loader the installer sets up on
+# BIOS machines. It conflicts with grub-efi, hence its own list.
+grub-pc

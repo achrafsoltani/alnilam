@@ -1,0 +1,7 @@
+# Package pool on the live medium, from which the installer sets up the boot
+# loader without a network connection. On UEFI machines it installs grub-efi,
+# with the signed boot chain for Secure Boot, and the tools for encrypted
+# installations. Each list is resolved on its own, so the BIOS boot loader,
+# which conflicts with this one, has a separate list.
+grub-efi grub-efi-amd64-signed shim-signed
+cryptsetup cryptsetup-initramfs keyutils

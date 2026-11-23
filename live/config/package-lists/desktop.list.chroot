@@ -1,0 +1,12 @@
+# Live system and KDE Plasma desktop, as in Debian's own KDE live image
+# (live-task-kde), with a chosen set of languages instead of all of them.
+live-task-base
+task-kde-desktop
+
+# Guest tools for virtual machines, as on Debian's own live images.
+spice-vdagent
+
+# Languages: English, French and Arabic.
+task-english
+task-french task-french-desktop task-french-kde-desktop
+task-arabic task-arabic-desktop task-arabic-kde-desktop
