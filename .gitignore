@@ -1,0 +1,8 @@
+# Private context files, never committed
+CLAUDE.local.md
+TRACKER.local.md
+EXPERIMENTS.local.md
+
+# Build area and built images
+/build/
+/out/
