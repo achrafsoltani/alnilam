@@ -1,0 +1,13 @@
+#!/bin/sh
+# Runs in binary/, after the boot loaders and their background are in place.
+# live-build hides the GRUB theme's title ("Live Boot Menu with GRUB") only
+# when it draws its own background, so the title would sit over the project's
+# logo. And live-build describes the medium in .disk/info as "Debian GNU/Linux"
+# followed by the system's VERSION_ID, which is now Alnilam's.
+set -e
+
+# shellcheck source=/dev/null
+. ../identity.env
+
+sed -i 's|^title-text:.*|title-text: ""|' boot/grub/live-theme/theme.txt
+sed -i "s|^Debian GNU/Linux ${DISTRO_VERSION} |${DISTRO_NAME} ${DISTRO_VERSION} |" .disk/info

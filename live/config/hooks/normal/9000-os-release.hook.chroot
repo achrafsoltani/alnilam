@@ -1,0 +1,15 @@
+#!/bin/sh
+# live-build copies /usr/lib/os-release to /etc/os-release during its bootstrap
+# stage, before the project's packages are installed, and appends two fields
+# that identify the live image, IMAGE_ID and BUILD_ID. alnilam-base has since
+# replaced /usr/lib/os-release with Alnilam's, so /etc/os-release is written
+# again from it, with the same two fields. BUILD_ID is computed again, from
+# this build's SOURCE_DATE_EPOCH, because a cached bootstrap keeps the date of
+# the build that made the cache.
+set -e
+
+cp /usr/lib/os-release /etc/os-release
+cat >> /etc/os-release <<FIELDS
+IMAGE_ID=live
+BUILD_ID=$(date --utc -d "@${SOURCE_DATE_EPOCH}" +%Y%m%dT%H%M%SZ)
+FIELDS

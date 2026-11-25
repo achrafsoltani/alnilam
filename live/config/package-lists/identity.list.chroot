@@ -1,0 +1,9 @@
+# The project's own packages, built from packages/ by scripts/build-packages.sh
+# and served to the build from config/packages.chroot, where live-build makes
+# a local repository of them without installing them.
+alnilam-base
+alnilam-artwork
+
+# The graphical installer, Calamares, with Alnilam's settings in place of
+# Debian's calamares-settings-debian.
+calamares-settings-alnilam
