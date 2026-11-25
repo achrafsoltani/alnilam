@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480">
+  <title>Alnilam boot menu background, for the live image's ISOLINUX (BIOS) and GRUB (UEFI) menus</title>
+  <!-- live-build renders this file at 640 x 480 for ISOLINUX and 800 x 600 for
+       GRUB, and both boot loaders draw their menu over its lower part: from
+       about 40 % of the height in ISOLINUX and from 52 % in GRUB. The logo
+       therefore stays in the top third. The live image uses the outlined
+       export, because the build renders it without the Inter font. -->
+  <defs>
+    <radialGradient id="sky" gradientUnits="userSpaceOnUse" cx="320" cy="100" r="560">
+      <stop offset="0" stop-color="#17345F"/>
+      <stop offset="1" stop-color="#0B1B33"/>
+    </radialGradient>
+    <linearGradient id="thread" gradientUnits="userSpaceOnUse" x1="64" y1="398" x2="448" y2="114">
+      <stop offset="0" stop-color="#E8B547" stop-opacity="0"/>
+      <stop offset="0.18" stop-color="#E8B547"/>
+      <stop offset="0.82" stop-color="#E8B547"/>
+      <stop offset="1" stop-color="#E8B547" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#7FB8FF" stop-opacity="0.8"/>
+      <stop offset="0.4" stop-color="#7FB8FF" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#7FB8FF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Night sky -->
+  <rect width="640" height="480" fill="url(#sky)"/>
+
+  <!-- The logo for dark backgrounds (alnilam-logo-dark.svg), 300 units wide -->
+  <g transform="translate(170 40) scale(0.365854)">
+    <g transform="translate(8 8) scale(0.59375)">
+      <line x1="64" y1="398" x2="448" y2="114" stroke="url(#thread)" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="256" cy="256" r="150" fill="url(#glow)"/>
+      <circle cx="146" cy="338" r="44" fill="url(#glow)"/>
+      <circle cx="366" cy="174" r="38" fill="url(#glow)"/>
+      <circle cx="146" cy="338" r="17" fill="#F5F8FF"/>
+      <circle cx="366" cy="174" r="14" fill="#F5F8FF"/>
+      <path d="M256 152 Q270 242 360 256 Q270 270 256 360 Q242 270 152 256 Q242 242 256 152 Z" fill="#F5F8FF"/>
+      <circle cx="256" cy="256" r="16" fill="#FFFFFF"/>
+    </g>
+    <text x="330" y="212" font-family="Inter Display" font-weight="600" font-size="148" fill="#F5F8FF">aln&#x131;lam</text>
+    <path d="M550 86 Q554 102 570 106 Q554 110 550 126 Q546 110 530 106 Q546 102 550 86 Z" fill="#7FB8FF"/>
+  </g>
+</svg>
