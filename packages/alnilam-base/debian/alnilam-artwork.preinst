@@ -1,0 +1,17 @@
+#!/bin/sh
+set -e
+
+# Plymouth takes its default theme from this file, unless the administrator
+# names one in /etc/plymouth/plymouthd.conf. Debian's copy, which names the
+# Ceratopsian theme, is kept aside as plymouthd.defaults.debian. It is not a
+# conffile, so Debian Policy allows the diversion; the conffile
+# /etc/plymouth/plymouthd.conf is left to the administrator.
+if [ "$1" = install ] || [ "$1" = upgrade ]; then
+	dpkg-divert --package alnilam-artwork --add --rename \
+		--divert /usr/share/plymouth/plymouthd.defaults.debian \
+		/usr/share/plymouth/plymouthd.defaults
+fi
+
+#DEBHELPER#
+
+exit 0

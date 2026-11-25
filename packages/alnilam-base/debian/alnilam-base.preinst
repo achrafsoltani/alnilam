@@ -1,0 +1,15 @@
+#!/bin/sh
+set -e
+
+# Alnilam's os-release replaces Debian's. Debian's copy, from base-files, is
+# kept aside as /usr/lib/os-release.debian and returns when this package is
+# removed; base-files' updates go there too. The file is not a conffile, so
+# Debian Policy allows the diversion.
+if [ "$1" = install ] || [ "$1" = upgrade ]; then
+	dpkg-divert --package alnilam-base --add --rename \
+		--divert /usr/lib/os-release.debian /usr/lib/os-release
+fi
+
+#DEBHELPER#
+
+exit 0

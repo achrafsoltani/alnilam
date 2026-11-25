@@ -1,0 +1,17 @@
+#!/bin/sh
+set -e
+
+# Make Alnilam the dpkg vendor, as Debian's Derivatives Guidelines ask, unless
+# the administrator has chosen a vendor other than Debian. base-files creates
+# this link only when it is missing, so it does not undo the change.
+if [ "$1" = configure ]; then
+	case "$(readlink /etc/dpkg/origins/default 2>/dev/null || true)" in
+		"" | debian)
+			ln -sfn alnilam /etc/dpkg/origins/default
+			;;
+	esac
+fi
+
+#DEBHELPER#
+
+exit 0

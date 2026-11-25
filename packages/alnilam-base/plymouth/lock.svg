@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="40" viewBox="0 0 32 40">
+  <title>Password dialog: a padlock</title>
+  <path d="M8 18 V12 a8 8 0 0 1 16 0 V18" fill="none" stroke="#F5F8FF" stroke-width="3.5"/>
+  <rect x="3" y="17" width="26" height="21" rx="4" fill="#F5F8FF"/>
+  <circle cx="16" cy="26" r="2.6" fill="#0B1B33"/>
+  <rect x="14.8" y="27" width="2.4" height="6" rx="1.2" fill="#0B1B33"/>
+</svg>

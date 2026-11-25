@@ -1,0 +1,17 @@
+#!/usr/bin/make -f
+# The package has no build system of its own: generate.sh writes both
+# packages' file trees into build/, and they are copied into place as they are.
+
+%:
+	dh $@
+
+override_dh_auto_build:
+	sh generate.sh
+
+override_dh_auto_install:
+	mkdir -p debian/alnilam-base debian/alnilam-artwork
+	cp -a build/alnilam-base/. debian/alnilam-base/
+	cp -a build/alnilam-artwork/. debian/alnilam-artwork/
+
+override_dh_auto_clean:
+	rm -rf build

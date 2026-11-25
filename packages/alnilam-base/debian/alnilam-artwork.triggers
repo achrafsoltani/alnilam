@@ -1,0 +1,3 @@
+# The boot splash lives in the initramfs: rebuild it whenever this package is
+# installed, upgraded or removed.
+activate-noawait update-initramfs

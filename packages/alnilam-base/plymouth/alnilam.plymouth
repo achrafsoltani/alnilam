@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Alnilam
+Description=Alnilam's boot splash: the logo on the night sky, with a gold thread for progress
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/alnilam
+ScriptFile=/usr/share/plymouth/themes/alnilam/alnilam.script

@@ -1,0 +1,27 @@
+Source: alnilam-base
+Section: misc
+Priority: optional
+Maintainer: Alnilam project <packages@alnilam.invalid>
+Build-Depends: debhelper-compat (= 13), librsvg2-bin
+Standards-Version: 4.7.2
+Rules-Requires-Root: no
+
+Package: alnilam-base
+Architecture: all
+Depends: base-files, ${misc:Depends}
+Description: identity of the Alnilam system
+ Alnilam is a Linux distribution based on Debian. This package gives the
+ system its name. It replaces Debian's /usr/lib/os-release with Alnilam's,
+ through a diversion that keeps Debian's copy aside, and makes Alnilam the
+ dpkg vendor, with Debian as its parent. It also installs Alnilam's logo as
+ an icon, and points KDE's About this System page at it.
+
+Package: alnilam-artwork
+Architecture: all
+Depends: alnilam-base, desktop-base, plymouth, ${misc:Depends}
+Description: artwork of the Alnilam system
+ Alnilam is a Linux distribution based on Debian. This package gives the
+ system its look: a theme pack for desktop-base, with the wallpaper, lock
+ screen, login and GRUB backgrounds, which takes over from Debian's through
+ the desktop-theme alternative; and a Plymouth boot splash, made the default
+ through a diversion of Plymouth's defaults file.

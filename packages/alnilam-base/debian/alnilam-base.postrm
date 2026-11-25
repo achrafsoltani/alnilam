@@ -1,0 +1,18 @@
+#!/bin/sh
+set -e
+
+# Give the vendor back to Debian, and Debian's os-release back its place.
+case "$1" in
+	remove | abort-install | disappear)
+		if [ "$(readlink /etc/dpkg/origins/default 2>/dev/null || true)" = alnilam ] &&
+			[ -e /etc/dpkg/origins/debian ]; then
+			ln -sfn debian /etc/dpkg/origins/default
+		fi
+		dpkg-divert --package alnilam-base --remove --rename \
+			--divert /usr/lib/os-release.debian /usr/lib/os-release
+		;;
+esac
+
+#DEBHELPER#
+
+exit 0

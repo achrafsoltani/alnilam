@@ -1,0 +1,29 @@
+alnilam-base
+============
+
+This package gives the system Alnilam's identity, and leaves Debian's own
+packages unmodified. Removing it undoes every change below.
+
+/usr/lib/os-release
+  Alnilam's. Debian's copy, from base-files, is kept aside as
+  /usr/lib/os-release.debian through a diversion. VERSION_CODENAME stays
+  Debian's suite, because instructions for third-party repositories build
+  their apt lines from it.
+
+/etc/dpkg/origins/alnilam
+  The dpkg vendor, with Debian as its parent, so that packages built on the
+  system keep Debian's build defaults. /etc/dpkg/origins/default points to it.
+
+/etc/skel/.config/kcm-about-distrorc
+  Alnilam's logo and version for KDE's About this System page, in the
+  settings of every new user. Debian's settings, /etc/xdg/kcm-about-distrorc,
+  are a conffile of desktop-base and are left as they are.
+
+GRUB
+  On installed systems GRUB carries Alnilam's name: its menu reads "Alnilam
+  GNU/Linux", and it lives in /EFI/alnilam, with a firmware boot entry named
+  alnilam. Debian's signed GRUB, which Secure Boot needs, has /EFI/debian
+  built in as the folder where it looks for its configuration, so the
+  installer writes /EFI/debian/grub.cfg, a short configuration that sends GRUB on to
+  /EFI/alnilam/grub.cfg, which grub-install keeps current at every upgrade of
+  GRUB. Leave that file in place.

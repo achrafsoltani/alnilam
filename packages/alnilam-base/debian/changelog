@@ -1,0 +1,8 @@
+alnilam-base (0.1) trixie; urgency=medium
+
+  * First release, for Alnilam 0.1. The system's identity: os-release, the
+    dpkg vendor, the logo icon and KDE's About this System page. Its artwork:
+    a desktop-base theme pack (wallpaper, lock screen, login and GRUB
+    backgrounds) and a Plymouth boot splash.
+
+ -- Alnilam project <packages@alnilam.invalid>  Fri, 27 Nov 2026 21:51:32 +0000

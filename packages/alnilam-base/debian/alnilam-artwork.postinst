@@ -1,0 +1,15 @@
+#!/bin/sh
+set -e
+
+# The theme pack takes over from Debian's through desktop-base's desktop-theme
+# alternative: Debian's current theme, Ceratopsian, has priority 50. The
+# wallpaper, lock screen, login and GRUB alternatives all point through the
+# active theme, so they follow.
+if [ "$1" = configure ]; then
+	update-alternatives --install /usr/share/desktop-base/active-theme \
+		desktop-theme /usr/share/desktop-base/alnilam-theme 60
+fi
+
+#DEBHELPER#
+
+exit 0

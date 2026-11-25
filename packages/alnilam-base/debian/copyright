@@ -1,0 +1,47 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: alnilam-base
+Source: https://github.com/achrafsoltani/alnilam
+Comment: The Alnilam project's files are under the GNU GPL, version 2 or
+ later, except its artwork, which is under CC BY-SA 4.0. The folder artwork/
+ is filled when the package is built, with copies of the brand's masters from
+ the project's repository; every image the package installs is rendered from
+ them or from plymouth/*.svg. The licences cover the files only: they grant
+ no right to use the Alnilam name or logo in a way that suggests endorsement.
+
+Files: *
+Copyright: 2026 Alnilam project
+License: GPL-2+
+
+Files: artwork/*
+       plymouth/*.svg
+Copyright: 2026 Alnilam project
+License: CC-BY-SA-4.0
+
+Files: plymouth/alnilam.script
+Copyright: 2006-2008 Red Hat, Inc.
+           2007-2008 Ray Strode <halfline@gmail.com>
+           2003 University of Southern California
+           2003 Charlie Brej <cbrej@cs.man.ac.uk>
+           2026 Alnilam project
+Comment: Adapted from Plymouth's example script theme,
+ themes/script/script.script in Plymouth 24.004.60. The copyright holders are
+ those of Plymouth's own copyright file for its files.
+License: GPL-2+
+
+License: GPL-2+
+ This program is free software; you can redistribute it and/or modify it under
+ the terms of the GNU General Public License as published by the Free Software
+ Foundation; either version 2 of the License, or (at your option) any later
+ version.
+ .
+ On Debian systems, the complete text of the GNU General Public License
+ version 2 can be found in /usr/share/common-licenses/GPL-2.
+
+License: CC-BY-SA-4.0
+ This work is licensed under the Creative Commons Attribution-ShareAlike 4.0
+ International License. To view a copy of this license, visit
+ https://creativecommons.org/licenses/by-sa/4.0/
+ .
+ On Debian systems, the complete text of the Creative Commons
+ Attribution-ShareAlike 4.0 International License can be found in
+ /usr/share/common-licenses/CC-BY-SA-4.0.

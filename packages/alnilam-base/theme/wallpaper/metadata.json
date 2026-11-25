@@ -1,0 +1,11 @@
+{
+    "KPlugin": {
+        "Name": "Alnilam",
+        "Id": "Alnilam",
+        "Authors": [
+            {
+                "Name": "Alnilam project"
+            }
+        ]
+    }
+}
