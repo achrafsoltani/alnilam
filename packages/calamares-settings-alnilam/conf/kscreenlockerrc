@@ -1,0 +1,8 @@
+# The live session does not lock its screen: an installation can run for a
+# long time without input, and nothing tells the user the live session's
+# password. This file belongs to calamares-settings-alnilam, which the
+# installer removes from the installed system, where Plasma's default applies:
+# the screen locks after five minutes without input.
+[Daemon]
+Autolock=false
+LockOnResume=false
