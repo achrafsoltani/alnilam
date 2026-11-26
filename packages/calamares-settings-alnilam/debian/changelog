@@ -1,0 +1,11 @@
+calamares-settings-alnilam (0.1) trixie; urgency=medium
+
+  * First release, for Alnilam 0.1, derived from Debian's
+    calamares-settings-debian 13.0.13: Alnilam's branding and "Install
+    Alnilam" launcher; a page for choosing groups of additional software, in
+    English, French and Arabic; GRUB installed as alnilam, with a redirect
+    for Debian's signed GRUB; and the live session's packages removed by a
+    job of their own, which needs no network. The live session's screen
+    does not lock during an installation.
+
+ -- Alnilam project <packages@alnilam.invalid>  Sat, 28 Nov 2026 08:29:40 +0000

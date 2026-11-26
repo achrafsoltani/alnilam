@@ -1,0 +1,4 @@
+# Only meant to be run by calamares, so its scripts wouldn't have manpages
+calamares-settings-alnilam: binary-without-manpage
+# We don't provide this file on purpose
+calamares-settings-alnilam: diversion-for-unknown-file

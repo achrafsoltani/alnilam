@@ -1,0 +1,11 @@
+calamares etc
+build/branding/* etc/calamares/branding/alnilam
+calamares-modules/* usr/lib/calamares/modules
+helpers/* usr/share/calamares/helpers
+calamares-install-alnilam.desktop usr/share/applications
+calamares-install-alnilam usr/bin
+build/install-alnilam.png usr/share/pixmaps
+build/install-alnilam.png usr/share/icons/hicolor/256x256/apps
+conf/calamares-desktop-icon.desktop etc/xdg/autostart
+conf/kscreenlockerrc etc/xdg
+add-calamares-desktop-icon usr/bin

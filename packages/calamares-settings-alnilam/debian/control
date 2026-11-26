@@ -1,0 +1,29 @@
+Source: calamares-settings-alnilam
+Section: utils
+Priority: optional
+Maintainer: Alnilam project <packages@alnilam.invalid>
+Build-Depends: debhelper-compat (= 13), librsvg2-bin
+Standards-Version: 4.7.2
+Rules-Requires-Root: no
+
+Package: calamares-settings-alnilam
+Architecture: all
+Depends: calamares,
+         rsync,
+         cryptsetup,
+         keyutils,
+         pkexec,
+         qml-module-qtquick-window2,
+         qml-module-qtquick2,
+         ${misc:Depends}
+Provides: calamares-settings
+Conflicts: calamares-settings-debian
+Replaces: calamares-settings-debian
+Description: Alnilam's settings and branding for the Calamares installer
+ Calamares is a generic installer framework for Linux distributions. This
+ package configures it for Alnilam: its branding and "Install Alnilam"
+ launcher, a page for choosing groups of additional software, GRUB installed
+ under Alnilam's name with a redirect for Debian's signed GRUB, and the
+ removal of the live session's packages from the installed system.
+ .
+ It is derived from Debian's calamares-settings-debian 13.0.13.

@@ -1,0 +1,12 @@
+#!/usr/bin/make -f
+# generate.sh renders the images and writes the branding into build/, from
+# which debian/install takes them.
+
+%:
+	dh $@
+
+override_dh_auto_build:
+	sh generate.sh
+
+override_dh_auto_clean:
+	rm -rf build

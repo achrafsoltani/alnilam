@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Install Alnilam
+Name[fr]=Installer Alnilam
+Name[ar]=تثبيت Alnilam
+GenericName=Calamares Installer
+Exec=calamares-install-alnilam
+Comment=Calamares — Installer for Alnilam Live
+Keywords=calamares;system;install;alnilam;installer
+Icon=install-alnilam
+Terminal=false
+Categories=Qt;System;
+StartupWMClass=calamares
+StartupNotify=True
