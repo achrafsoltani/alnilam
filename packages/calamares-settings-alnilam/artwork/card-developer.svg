@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400">
+  <title>Software page: developer workstation (code)</title>
+  <defs><linearGradient id="night" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17345F"/><stop offset="1" stop-color="#0B1B33"/></linearGradient></defs>
+  <rect width="600" height="400" fill="url(#night)"/>
+  <g fill="none" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="246,136 182,200 246,264" stroke="#F5F8FF"/>
+    <polyline points="354,136 418,200 354,264" stroke="#F5F8FF"/>
+    <line x1="322" y1="124" x2="278" y2="276" stroke="#E8B547"/>
+  </g>
+</svg>

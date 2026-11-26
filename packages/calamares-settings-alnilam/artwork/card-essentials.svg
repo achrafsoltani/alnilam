@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400">
+  <title>Software page: essentials for newcomers (playback)</title>
+  <defs><linearGradient id="night" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17345F"/><stop offset="1" stop-color="#0B1B33"/></linearGradient></defs>
+  <rect width="600" height="400" fill="url(#night)"/>
+  <circle cx="300" cy="200" r="92" fill="none" stroke="#F5F8FF" stroke-width="10"/>
+  <path d="M276 152 L364 200 L276 248 Z" fill="#E8B547" stroke="#E8B547" stroke-width="8" stroke-linejoin="round"/>
+</svg>
