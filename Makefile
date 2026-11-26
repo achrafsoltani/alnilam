@@ -1,0 +1,87 @@
+# Builds the live image inside a Debian 13 container with Podman, and boots it
+# in QEMU inside a second container.
+
+DISTRO_ID := $(shell . ./identity.env && echo $$DISTRO_ID)
+BUILDER   := localhost/$(DISTRO_ID)-builder:trixie
+TESTER    := localhost/$(DISTRO_ID)-tester:trixie
+FIRMWARE  ?= bios
+MINUTES   ?= 10
+GROUPS    ?=
+KVM       := $(if $(wildcard /dev/kvm),--device /dev/kvm,)
+
+XAUTH     := $(if $(XAUTHORITY),--volume "$(XAUTHORITY)":/tmp/.Xauthority:ro --env XAUTHORITY=/tmp/.Xauthority,)
+
+.PHONY: all builder tester packages iso check test install-test run brand clean
+
+all: iso
+
+builder:
+	podman build --tag $(BUILDER) builder
+
+tester:
+	podman build --tag $(TESTER) tester
+
+# Checks the built image (make iso already runs these checks at its end).
+check: builder
+	podman run --rm \
+		--volume "$(CURDIR)":/src:ro \
+		--volume "$(CURDIR)/out":/out:ro \
+		$(BUILDER) /src/scripts/check-iso.sh
+
+# Boots the image, saves a screenshot every 30 seconds in out/screens/, then
+# shows in a terminal how the guest booted. FIRMWARE is bios, uefi or
+# secureboot; MINUTES is the length of the screenshot phase.
+test: tester
+	podman run --rm $(KVM) \
+		--volume "$(CURDIR)":/src:ro \
+		--volume "$(CURDIR)/out":/out \
+		$(TESTER) /src/scripts/boot-test.sh $(FIRMWARE) $(MINUTES)
+
+# Installs the image on an empty virtual disk with Calamares, boots the
+# installed system and checks it, reinstalls GRUB as its upgrades do and boots
+# again; screenshots in out/install/. FIRMWARE is bios, uefi or secureboot;
+# GROUPS lists the software groups to choose: essentials, developer,
+# engineering, morocco.
+install-test: tester
+	podman run --rm $(KVM) \
+		--volume "$(CURDIR)":/src:ro \
+		--volume "$(CURDIR)/out":/out \
+		$(TESTER) /src/scripts/install-test.sh $(FIRMWARE) $(GROUPS)
+
+# Opens the image in a QEMU window, through the host's X display, for
+# interactive use. FIRMWARE is bios, uefi (the default here) or secureboot.
+run: FIRMWARE = uefi
+run: tester
+	podman run --rm --replace --name $(DISTRO_ID)-run $(KVM) $(XAUTH) \
+		--env DISPLAY="$(DISPLAY)" \
+		--volume /tmp/.X11-unix:/tmp/.X11-unix:ro \
+		--volume "$(CURDIR)":/src:ro \
+		--volume "$(CURDIR)/out":/out:ro \
+		$(TESTER) /src/scripts/run-vm.sh $(FIRMWARE)
+
+# Builds the project's own packages into build/packages/ (make iso builds
+# them too, before the image).
+packages: builder
+	mkdir -p build
+	podman run --rm \
+		--volume "$(CURDIR)":/src:ro \
+		--volume "$(CURDIR)/build":/work \
+		$(BUILDER) /src/scripts/build-packages.sh
+
+iso: builder
+	mkdir -p build out
+	podman run --rm --privileged \
+		--volume "$(CURDIR)":/src:ro \
+		--volume "$(CURDIR)/build":/work \
+		--volume "$(CURDIR)/out":/out \
+		$(BUILDER) /src/scripts/build-iso.sh
+
+# Renders the brand's exports (PNG, PDF and outlined SVG) from its SVG
+# masters, in the builder container, which has rsvg-convert and the Inter font.
+brand: builder
+	podman run --rm --volume "$(CURDIR)/brand":/brand $(BUILDER) sh /brand/tools/export.sh
+
+# The build area holds files owned by the container's sub-UIDs, so it is
+# removed from inside Podman's user namespace.
+clean:
+	podman unshare rm -rf build
