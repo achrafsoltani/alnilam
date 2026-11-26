@@ -1,0 +1,6 @@
+---
+type:       "job"
+name:       "remove-live"
+interface:  "process"
+command:    "/usr/share/calamares/helpers/calamares-remove-live"
+timeout:    600

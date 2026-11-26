@@ -1,0 +1,6 @@
+---
+type:       "job"
+name:       "efi-redirect"
+interface:  "process"
+command:    "/usr/share/calamares/helpers/calamares-efi-redirect"
+timeout:    60

@@ -1,0 +1,25 @@
+#!/bin/sh
+#
+# Removes the live session's own packages from the installed system, as the
+# packages job of Debian's settings does, and the live session's settings file,
+# which belongs to no package. Removing needs no network, so this runs whether
+# or not the machine is online, unlike the packages job, which only installs
+# the software chosen on the software page.
+#
+set -e
+CHROOT=$(mount | grep proc | grep calamares | awk '{print $3}' | sed -e "s#/proc##g")
+LIVE="live-boot live-boot-doc live-config live-config-doc live-config-systemd live-tools live-task-localisation live-task-recommended calamares-settings-alnilam"
+
+# Only the packages that are installed: apt-get refuses names it does not know.
+# shellcheck disable=SC2086,SC2016  # $LIVE is a list of names; the format is dpkg's.
+INSTALLED=$(chroot "$CHROOT" dpkg-query -W -f '${db:Status-Abbrev} ${Package}\n' $LIVE 2> /dev/null | awk '$1 == "ii" {print $2}')
+if [ -n "$INSTALLED" ]; then
+    # shellcheck disable=SC2086  # $INSTALLED is a list of names.
+    DEBIAN_FRONTEND=noninteractive chroot "$CHROOT" apt-get --purge -q -y remove $INSTALLED
+    DEBIAN_FRONTEND=noninteractive chroot "$CHROOT" apt-get --purge -q -y autoremove
+fi
+
+rm -f "$CHROOT/etc/live/config.conf.d/alnilam.conf"
+rmdir "$CHROOT/etc/live/config.conf.d" "$CHROOT/etc/live" 2> /dev/null || true
+
+exit 0

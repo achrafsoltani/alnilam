@@ -1,0 +1,21 @@
+#!/bin/sh
+#
+# Alnilam installs GRUB in /EFI/alnilam, but Debian's signed GRUB, which
+# Secure Boot needs, has /EFI/debian built in as the folder where it looks for
+# its configuration. This writes a configuration there that sends GRUB on to
+# /EFI/alnilam/grub.cfg, which grub-install keeps current at every upgrade of
+# GRUB. On BIOS installations there is no /EFI/alnilam, and it does nothing.
+#
+CHROOT=$(mount | grep proc | grep calamares | awk '{print $3}' | sed -e "s#/proc##g")
+ESP="$CHROOT/boot/efi"
+
+if [ -e "$ESP/EFI/alnilam/grubx64.efi" ]; then
+    mkdir -p "$ESP/EFI/debian"
+    cat << REDIRECT > "$ESP/EFI/debian/grub.cfg"
+# Written by Alnilam's installer. Debian's signed GRUB looks for its
+# configuration in /EFI/debian; Alnilam's GRUB lives in /EFI/alnilam.
+configfile /EFI/alnilam/grub.cfg
+REDIRECT
+fi
+
+exit 0
