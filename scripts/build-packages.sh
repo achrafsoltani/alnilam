@@ -20,6 +20,23 @@ if [ "${DISTRO_ID}" != alnilam ]; then
 	exit 1
 fi
 
+# Fails if a shell script in a tree does not parse: check_syntax <dir>. A
+# syntax error can stay hidden, because the shell runs a script's first
+# commands before it reaches the line it cannot parse.
+check_syntax() {
+	local file first
+	while IFS= read -r -d '' file; do
+		first="$(head -n 1 "${file}")"
+		case "${first}" in
+			'#!/bin/sh'*) sh -n "${file}" ;;
+			'#!/bin/bash'* | '#!/usr/bin/env bash'*) bash -n "${file}" ;;
+		esac || {
+			echo "E: ${file#"$1"/} is not a valid shell script" >&2
+			exit 1
+		}
+	done < <(find "$1" -type f -print0)
+}
+
 # Copies a source tree and its inputs: build_source <name> <brand file>...
 build_source() {
 	local name="$1" src="${out}/source/$1" version
@@ -36,6 +53,7 @@ build_source() {
 		echo "E: ${name}'s changelog is at version ${version}, identity.env at ${DISTRO_VERSION}" >&2
 		exit 1
 	fi
+	check_syntax "${src}"
 	(cd "${src}" && dpkg-buildpackage --build=full --no-sign)
 }
 
