@@ -36,7 +36,9 @@ To use the live system yourself, `make run` opens it in a QEMU window on your de
 make install-test FIRMWARE=secureboot GROUPS="essentials morocco"
 ```
 
-This installs the image with Calamares on an empty 40 GiB virtual disk, driving the installer with the keyboard and the mouse, as a person would. `GROUPS` names the software groups to choose on the installer's Software page, among `essentials`, `developer`, `engineering` and `morocco`; none is chosen by default. A small watcher started in the live session tells the test when the installer has unmounted its target. The test then boots the installed system and photographs a terminal that shows its identity, its boot loader and its packages, reinstalls GRUB as GRUB's own upgrades do, and boots once more. Every step is photographed into `out/install/<firmware>-<date>/`, next to the virtual disk.
+This installs the image with Calamares on an empty 40 GiB virtual disk, driving the installer with the keyboard and the mouse, as a person would. `GROUPS` names the software groups to choose on the installer's Software page, among `essentials`, `developer`, `engineering` and `morocco`; none is chosen by default. A small watcher started in the live session tells the test when the installer has unmounted its target. The test then boots the installed system and photographs a terminal that shows its identity, its boot loader and its packages, reinstalls GRUB as GRUB's own upgrades do, and boots once more. Every step is photographed into `out/install/<firmware>-<date>/`, next to the virtual disk. Under software emulation on an 8-core desktop, the whole test takes about an hour, of which the installation itself took 26 minutes with two software groups. With `NETWORK=off`, the machine has no network at all, which tests an offline installation; its results go to `out/install/<firmware>-offline-<date>/`.
+
+The builds and the virtual machines may run on any of the host's CPUs. `CPUSET` keeps them on some of them, through their CPU affinity: for instance, `make iso CPUSET=0-3` builds on the first four CPUs only.
 
 ## The system's identity
 

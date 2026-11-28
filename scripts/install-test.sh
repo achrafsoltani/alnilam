@@ -5,7 +5,9 @@
 # /out/install/<firmware>-<date>/. Runs inside the tester container, where /src
 # is the repository and /out holds the image. Arguments: the firmware (bios,
 # uefi or secureboot), and the software groups to choose, among essentials,
-# developer, engineering and morocco (none by default).
+# developer, engineering and morocco (none by default). With NETWORK=off in
+# the environment, the machine has no network at all, and the screenshots go
+# to /out/install/<firmware>-offline-<date>/.
 #
 # The installer is driven with the keyboard and the mouse, at positions
 # measured on its pages at the live desktop's size, 1280 by 800. The guest
@@ -19,12 +21,18 @@ set -euo pipefail
 firmware="${1:-uefi}"
 shift || true
 groups=("$@")
+network="${NETWORK:-on}"
+case "${network}" in
+	on) suffix="" ;;
+	off) suffix="-offline" ;;
+	*) echo "NETWORK must be on or off, not ${network}" >&2; exit 2 ;;
+esac
 image="/out/${DISTRO_ID}-${DISTRO_VERSION}-amd64.hybrid.iso"
 if [ ! -f "${image}" ]; then
 	echo "No image at ${image}: run make iso first" >&2
 	exit 1
 fi
-dir="/out/install/${firmware}-$(date +%Y%m%d-%H%M%S)"
+dir="/out/install/${firmware}${suffix}-$(date +%Y%m%d-%H%M%S)"
 mkdir -p "${dir}"
 disk="${dir}/disk.raw"
 truncate -s 40G "${disk}"
@@ -53,6 +61,9 @@ start() {
 	if [ "$1" = live ]; then
 		qemu_args+=(-cdrom "${image}" -boot d)
 	fi
+	if [ "${network}" = off ]; then
+		qemu_args+=(-nic none)
+	fi
 	qemu-system-x86_64 -machine "${machine}" "${qemu_args[@]}" &
 	qemu=$!
 	sleep 2
@@ -70,7 +81,7 @@ terminal() {
 	sleep 40
 }
 
-echo "Installation test: ${firmware} firmware, groups: ${groups[*]:-none}, in ${dir}"
+echo "Installation test: ${firmware} firmware, network ${network}, groups: ${groups[*]:-none}, in ${dir}"
 
 # --- Phase 1: install from the live image -----------------------------------
 

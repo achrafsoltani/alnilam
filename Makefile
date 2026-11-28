@@ -7,7 +7,17 @@ TESTER    := localhost/$(DISTRO_ID)-tester:trixie
 FIRMWARE  ?= bios
 MINUTES   ?= 10
 GROUPS    ?=
+NETWORK   ?= on
 KVM       := $(if $(wildcard /dev/kvm),--device /dev/kvm,)
+
+# CPUSET keeps the heavy jobs (builds and virtual machines) on some of the
+# host's CPUs, for instance off a core that fails under sustained load (and
+# off both of its threads, with SMT): make iso CPUSET=0-4,6-12,14,15. It sets
+# podman's CPU affinity, which the container's processes inherit: rootless
+# Podman's --cpuset-cpus needs the cgroup cpuset controller, which systemd
+# does not delegate to users by default.
+CPUSET    ?=
+PIN       := $(if $(CPUSET),taskset --cpu-list $(CPUSET),)
 
 XAUTH     := $(if $(XAUTHORITY),--volume "$(XAUTHORITY)":/tmp/.Xauthority:ro --env XAUTHORITY=/tmp/.Xauthority,)
 
@@ -32,7 +42,7 @@ check: builder
 # shows in a terminal how the guest booted. FIRMWARE is bios, uefi or
 # secureboot; MINUTES is the length of the screenshot phase.
 test: tester
-	podman run --rm $(KVM) \
+	$(PIN) podman run --rm $(KVM) \
 		--volume "$(CURDIR)":/src:ro \
 		--volume "$(CURDIR)/out":/out \
 		$(TESTER) /src/scripts/boot-test.sh $(FIRMWARE) $(MINUTES)
@@ -41,9 +51,9 @@ test: tester
 # installed system and checks it, reinstalls GRUB as its upgrades do and boots
 # again; screenshots in out/install/. FIRMWARE is bios, uefi or secureboot;
 # GROUPS lists the software groups to choose: essentials, developer,
-# engineering, morocco.
+# engineering, morocco. NETWORK=off gives the machine no network at all.
 install-test: tester
-	podman run --rm $(KVM) \
+	$(PIN) podman run --rm $(KVM) --env NETWORK="$(NETWORK)" \
 		--volume "$(CURDIR)":/src:ro \
 		--volume "$(CURDIR)/out":/out \
 		$(TESTER) /src/scripts/install-test.sh $(FIRMWARE) $(GROUPS)
@@ -52,7 +62,7 @@ install-test: tester
 # interactive use. FIRMWARE is bios, uefi (the default here) or secureboot.
 run: FIRMWARE = uefi
 run: tester
-	podman run --rm --replace --name $(DISTRO_ID)-run $(KVM) $(XAUTH) \
+	$(PIN) podman run --rm --replace --name $(DISTRO_ID)-run $(KVM) $(XAUTH) \
 		--env DISPLAY="$(DISPLAY)" \
 		--volume /tmp/.X11-unix:/tmp/.X11-unix:ro \
 		--volume "$(CURDIR)":/src:ro \
@@ -63,14 +73,14 @@ run: tester
 # them too, before the image).
 packages: builder
 	mkdir -p build
-	podman run --rm \
+	$(PIN) podman run --rm \
 		--volume "$(CURDIR)":/src:ro \
 		--volume "$(CURDIR)/build":/work \
 		$(BUILDER) /src/scripts/build-packages.sh
 
 iso: builder
 	mkdir -p build out
-	podman run --rm --privileged \
+	$(PIN) podman run --rm --privileged \
 		--volume "$(CURDIR)":/src:ro \
 		--volume "$(CURDIR)/build":/work \
 		--volume "$(CURDIR)/out":/out \
