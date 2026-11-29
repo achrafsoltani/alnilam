@@ -21,6 +21,22 @@ set -euo pipefail
 firmware="${1:-uefi}"
 shift || true
 groups=("$@")
+# The first two packages of each chosen group, which the checks look for on
+# the installed system.
+group_packages=()
+for group in "${groups[@]}"; do
+	mapfile -t found < <(awk -v id="${group}" '
+		$1 == "-" && $2 == "id:" { inside = ($3 == id); listing = 0; next }
+		inside && /^ +packages:/ { listing = 1; next }
+		listing && /^ +- / { print $2; if (++n == 2) exit; next }
+		listing { exit }
+	' "/src/packages/calamares-settings-${DISTRO_ID}/calamares/modules/packagechooser.conf")
+	if [ "${#found[@]}" -eq 0 ]; then
+		echo "Unknown software group: ${group} (use essentials, developer, engineering or morocco)" >&2
+		exit 2
+	fi
+	group_packages+=("${found[@]}")
+done
 network="${NETWORK:-on}"
 case "${network}" in
 	on) suffix="" ;;
@@ -182,7 +198,7 @@ check_installed() {
 	press ret
 	sleep 20
 	snap "$1-system"
-	type_text "clear; od -An -tu1 /sys/firmware/efi/efivars/SecureBoot-*; dpkg -l live-boot calamares-settings-${DISTRO_ID} vlc fonts-sil-tagmukay | tail -4; ls /etc/live /etc/xdg/kscreenlockerrc"
+	type_text "clear; od -An -tu1 /sys/firmware/efi/efivars/SecureBoot-*; dpkg -l live-boot calamares-settings-${DISTRO_ID} ${group_packages[*]} | tail -n +6; ls /etc/live /etc/xdg/kscreenlockerrc"
 	press ret
 	sleep 20
 	snap "$1-packages"
