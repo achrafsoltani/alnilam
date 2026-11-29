@@ -10,5 +10,8 @@ calamares-settings-alnilam (0.1) trixie; urgency=medium
   * add-calamares-desktop-icon: a semicolon in place of the colon before
     "do", a syntax error inherited from calamares-settings-debian 13.0.13-1
     that stopped the script before it preloaded Calamares' libraries.
+  * grub-debconf: on BIOS, record in debconf the disk on which the installer
+    put GRUB (grub-pc/install_devices), which Debian's settings leave
+    unanswered, so that upgrades of GRUB stop asking for it.
 
  -- Alnilam project <packages@alnilam.invalid>  Sat, 28 Nov 2026 08:29:40 +0000

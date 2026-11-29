@@ -1,0 +1,8 @@
+---
+type:       "job"
+interface:  "python"
+name:       "grub-debconf"
+script:     "main.py"
+# The partition module sets the firmware type and the boot loader's
+# location, which this job reads.
+requiredModules: [ "partition" ]

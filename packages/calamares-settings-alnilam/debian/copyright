@@ -29,6 +29,7 @@ Files: generate.sh
        helpers/calamares-efi-redirect
        helpers/calamares-remove-live
        calamares-modules/efi-redirect/*
+       calamares-modules/grub-debconf/*
        calamares-modules/remove-live/*
        debian/*
 Copyright: 2026 Alnilam project

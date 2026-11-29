@@ -163,10 +163,11 @@ links_to etc/alternatives/desktop-theme "/usr/share/desktop-base/${DISTRO_ID}-th
 has_line usr/share/plymouth/plymouthd.defaults "Theme=${DISTRO_ID}"
 
 # The installer: Alnilam's branding, which also names GRUB; GRUB's EFI folder;
-# the jobs that redirect Debian's signed GRUB and remove the live session;
+# the jobs that record GRUB's disk for its upgrades on BIOS, redirect Debian's
+# signed GRUB and remove the live session;
 # the software page; and a packages job that is skipped offline.
 has_line etc/calamares/settings.conf "branding: ${DISTRO_ID}"
-for job in packagechooser efi-redirect remove-live; do
+for job in packagechooser grub-debconf efi-redirect remove-live; do
 	has_line etc/calamares/settings.conf "  - ${job}"
 done
 has_line "etc/calamares/branding/${DISTRO_ID}/branding.desc" "    bootloaderEntryName: ${DISTRO_NAME}"
