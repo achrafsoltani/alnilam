@@ -1,9 +1,12 @@
 # Test environment: QEMU with UEFI firmware, to boot the live image, plus
 # QEMU's window front end for interactive use (make run) and the SVG loader
-# that GTK needs to draw its menus' icons.
+# that GTK needs to draw its menus' icons; qemu-img, for the overlays that
+# leave an installed disk untouched, and BusyBox, whose web server serves the
+# package repository to the upgrade test's machine.
 FROM docker.io/library/debian:trixie
 
 RUN apt-get update \
  && apt-get install --yes --no-install-recommends \
         qemu-system-x86 qemu-system-gui ovmf socat librsvg2-common \
+        qemu-utils busybox \
  && rm -rf /var/lib/apt/lists/*

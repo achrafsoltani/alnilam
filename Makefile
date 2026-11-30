@@ -30,9 +30,12 @@ XAUTH     := $(if $(XAUTHORITY),--volume "$(XAUTHORITY)":/tmp/.Xauthority:ro --e
 REPO_URL  ?=
 REPO_KEY  ?=
 REPO_ENV  := --env REPO_URL="$(REPO_URL)" --env REPO_KEY="$(REPO_KEY)"
+# The installation that make upgrade-test upgrades: a folder of out/install/,
+# by default the latest.
+INSTALLED ?=
 
 .PHONY: all builder tester packages iso check test install-test run brand clean \
-	test-key
+	test-key upgrade-test
 
 all: iso
 
@@ -105,6 +108,21 @@ test-key: builder
 		--volume "$(CURDIR)":/src:ro \
 		--volume "$(CURDIR)/build":/work \
 		$(BUILDER) /src/scripts/make-test-key.sh
+
+# Tests that an installed system receives updates from the package
+# repository: signs the repository as the image has it and as a later update
+# would leave it, with the test key, then boots the system installed from an
+# image built with make iso REPO_URL=http://10.0.2.2:8000/
+# REPO_KEY=build/test-key/alnilam-archive-keyring.pgp and serves it both.
+upgrade-test: builder tester
+	podman run --rm \
+		--volume "$(CURDIR)":/src:ro \
+		--volume "$(CURDIR)/build":/work \
+		$(BUILDER) /src/scripts/upgrade-repos.sh
+	$(PIN) podman run --rm $(KVM) \
+		--volume "$(CURDIR)":/src:ro \
+		--volume "$(CURDIR)/out":/out \
+		$(TESTER) /src/scripts/upgrade-test.sh $(INSTALLED)
 
 # Renders the brand's exports (PNG, PDF and outlined SVG) from its SVG
 # masters, in the builder container, which has rsvg-convert and the Inter font.
