@@ -1,7 +1,8 @@
 # Build environment for the live image: Debian 13 with Debian's own live-build,
 # debhelper and rsvg-convert for the project's own packages, the tools that
-# scripts/check-iso.sh uses to inspect the result, and the Inter font, with
-# which make brand renders the brand's masters.
+# scripts/check-iso.sh uses to inspect the result, the Inter font, with which
+# make brand renders the brand's masters, and GnuPG, which signs the package
+# repository (apt-utils' apt-ftparchive writes its indices).
 # Building inside this container makes the result independent of the host
 # distribution and of whichever live-build version the host packages.
 FROM docker.io/library/debian:trixie
@@ -12,5 +13,5 @@ RUN apt-get update \
         apt-utils bzip2 file rsync wget xz-utils \
         build-essential debhelper librsvg2-bin \
         xorriso squashfs-tools sbsigntool zstd \
-        fonts-inter \
+        fonts-inter gpg gpg-agent \
  && rm -rf /var/lib/apt/lists/*

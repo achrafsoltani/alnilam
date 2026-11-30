@@ -55,6 +55,11 @@ cp -a /src/live/auto /src/live/config /src/identity.env .
 mkdir -p config/packages.chroot config/bootloaders \
 	config/includes.chroot/etc/live/config.conf.d
 cp /work/packages/*.deb config/packages.chroot/
+# The keyring package exists only when the build is given a repository
+# (scripts/build-packages.sh); the image then installs it.
+if compgen -G "/work/packages/${DISTRO_ID}-archive-keyring_*.deb" > /dev/null; then
+	echo "${DISTRO_ID}-archive-keyring" > config/package-lists/repository.list.chroot
+fi
 cp /src/brand/exports/alnilam-boot-splash-outlined.svg config/bootloaders/splash.svg
 cat > "config/includes.chroot/etc/live/config.conf.d/${DISTRO_ID}.conf" <<EOF
 LIVE_HOSTNAME="${DISTRO_ID}"

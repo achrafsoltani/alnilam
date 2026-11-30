@@ -1,8 +1,8 @@
 #!/bin/bash
 # Checks a built image against what the project promises: its label, its boot
 # files and their signatures, the installer's package pool, the live system's
-# packages, the system's identity and artwork, and real device nodes in its
-# root filesystem. Runs inside the builder container, where /src is the
+# packages, the system's identity and artwork, the package repository when
+# the build has one, and real device nodes in its root filesystem. Runs inside the builder container, where /src is the
 # repository and /out holds the image.
 # An optional argument names the image's squashfs when it is already on disk,
 # which saves extracting it from the ISO. Exits with an error if any check fails.
@@ -204,6 +204,32 @@ if grep -Fqx 'title-text: ""' "${tmp}/theme.txt"; then
 	pass "the GRUB menu has no title"
 else
 	fail "the GRUB menu has a title: $(grep '^title-text' "${tmp}/theme.txt")"
+fi
+
+# The project's package repository, when the build was given one (REPO_URL and
+# REPO_KEY): alnilam-archive-keyring installs the repository's key and its
+# entry in APT's sources, which trusts that key for this repository alone.
+if grep -q "^${DISTRO_ID}-archive-keyring[[:space:]]" "${tmp}/filesystem.packages"; then
+	sources="etc/apt/sources.list.d/${DISTRO_ID}.sources"
+	for line in "Types: deb" "Suites: ${DEBIAN_SUITE}" "Components: main" \
+		"Signed-By: /usr/share/keyrings/${DISTRO_ID}-archive-keyring.pgp"; do
+		has_line "${sources}" "${line}"
+	done
+	if [ -n "${REPO_URL:-}" ]; then
+		has_line "${sources}" "URIs: ${REPO_URL}"
+	fi
+	system_file "usr/share/keyrings/${DISTRO_ID}-archive-keyring.pgp" > "${tmp}/keyring.pgp"
+	mkdir -m 700 "${tmp}/gnupg"
+	keys="$(GNUPGHOME="${tmp}/gnupg" gpg --batch --with-colons --show-keys "${tmp}/keyring.pgp" 2> /dev/null || true)"
+	fingerprint="$(awk -F: '$1 == "fpr" { print $10; exit }' <<< "${keys}")"
+	uid="$(awk -F: '$1 == "uid" { print $10; exit }' <<< "${keys}")"
+	if [ -n "${fingerprint}" ]; then
+		pass "the repository's key is ${fingerprint}, ${uid}"
+	else
+		fail "/usr/share/keyrings/${DISTRO_ID}-archive-keyring.pgp holds no OpenPGP key"
+	fi
+elif [ -n "${REPO_URL:-}" ]; then
+	fail "the build was given a repository, but the live system lacks ${DISTRO_ID}-archive-keyring"
 fi
 
 # The root filesystem holds real device nodes, not the empty files that a

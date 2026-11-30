@@ -1,0 +1,20 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: alnilam-archive-keyring
+Source: https://github.com/achrafsoltani/alnilam
+Comment: The repository's public key, alnilam-archive-keyring.pgp, and its
+ address, in repository.env, are copied into this source tree when the
+ package is built, together with identity.env, so that the source package
+ holds everything the binary package is made from.
+
+Files: *
+Copyright: 2026 Alnilam project
+License: GPL-2+
+
+License: GPL-2+
+ This program is free software; you can redistribute it and/or modify it under
+ the terms of the GNU General Public License as published by the Free Software
+ Foundation; either version 2 of the License, or (at your option) any later
+ version.
+ .
+ On Debian systems, the complete text of the GNU General Public License
+ version 2 can be found in /usr/share/common-licenses/GPL-2.

@@ -1,0 +1,16 @@
+Alnilam's package repository
+============================
+
+This package makes APT use Alnilam's package repository, which carries
+Alnilam's own packages only. Every other package comes from Debian's mirrors.
+
+/etc/apt/sources.list.d/alnilam.sources names the repository, and trusts it
+with the key in /usr/share/keyrings/alnilam-archive-keyring.pgp. APT uses that
+key for this repository alone, and for no other source.
+
+To stop using the repository, add the line "Enabled: no" to its entry in
+/etc/apt/sources.list.d/alnilam.sources. The file is a configuration file:
+upgrades of this package keep the change, and ask first if the package's own
+copy of the file has changed.
+
+ -- Alnilam project <packages@alnilam.invalid>  Mon, 30 Nov 2026 09:07:32 +0000

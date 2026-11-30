@@ -21,6 +21,15 @@ PIN       := $(if $(CPUSET),taskset --cpu-list $(CPUSET),)
 
 XAUTH     := $(if $(XAUTHORITY),--volume "$(XAUTHORITY)":/tmp/.Xauthority:ro --env XAUTHORITY=/tmp/.Xauthority,)
 
+# The project's package repository: REPO_URL is its address and REPO_KEY the
+# file, relative to this folder, that holds its public key in binary form.
+# Given together, they make the build include alnilam-archive-keyring, which
+# points installed systems at the repository; without them, the image has no
+# repository.
+REPO_URL  ?=
+REPO_KEY  ?=
+REPO_ENV  := --env REPO_URL="$(REPO_URL)" --env REPO_KEY="$(REPO_KEY)"
+
 .PHONY: all builder tester packages iso check test install-test run brand clean
 
 all: iso
@@ -33,7 +42,7 @@ tester:
 
 # Checks the built image (make iso already runs these checks at its end).
 check: builder
-	podman run --rm \
+	podman run --rm $(REPO_ENV) \
 		--volume "$(CURDIR)":/src:ro \
 		--volume "$(CURDIR)/out":/out:ro \
 		$(BUILDER) /src/scripts/check-iso.sh
@@ -73,14 +82,14 @@ run: tester
 # them too, before the image).
 packages: builder
 	mkdir -p build
-	$(PIN) podman run --rm \
+	$(PIN) podman run --rm $(REPO_ENV) \
 		--volume "$(CURDIR)":/src:ro \
 		--volume "$(CURDIR)/build":/work \
 		$(BUILDER) /src/scripts/build-packages.sh
 
 iso: builder
 	mkdir -p build out
-	$(PIN) podman run --rm --privileged \
+	$(PIN) podman run --rm --privileged $(REPO_ENV) \
 		--volume "$(CURDIR)":/src:ro \
 		--volume "$(CURDIR)/build":/work \
 		--volume "$(CURDIR)/out":/out \

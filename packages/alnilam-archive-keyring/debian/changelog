@@ -1,0 +1,6 @@
+alnilam-archive-keyring (0.1) trixie; urgency=medium
+
+  * First release, for Alnilam 0.1: the public key of Alnilam's package
+    repository and the repository's entry in APT's sources.
+
+ -- Alnilam project <packages@alnilam.invalid>  Mon, 30 Nov 2026 09:07:32 +0000
