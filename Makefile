@@ -25,12 +25,14 @@ XAUTH     := $(if $(XAUTHORITY),--volume "$(XAUTHORITY)":/tmp/.Xauthority:ro --e
 # file, relative to this folder, that holds its public key in binary form.
 # Given together, they make the build include alnilam-archive-keyring, which
 # points installed systems at the repository; without them, the image has no
-# repository.
+# repository. For the tests, make test-key makes a throwaway key, and the
+# test machines see the test's web server at http://10.0.2.2:8000/.
 REPO_URL  ?=
 REPO_KEY  ?=
 REPO_ENV  := --env REPO_URL="$(REPO_URL)" --env REPO_KEY="$(REPO_KEY)"
 
-.PHONY: all builder tester packages iso check test install-test run brand clean
+.PHONY: all builder tester packages iso check test install-test run brand clean \
+	test-key
 
 all: iso
 
@@ -94,6 +96,15 @@ iso: builder
 		--volume "$(CURDIR)/build":/work \
 		--volume "$(CURDIR)/out":/out \
 		$(BUILDER) /src/scripts/build-iso.sh
+
+# Makes a throwaway key for testing the package repository, in
+# build/test-key; it is never to sign anything published.
+test-key: builder
+	mkdir -p build
+	podman run --rm \
+		--volume "$(CURDIR)":/src:ro \
+		--volume "$(CURDIR)/build":/work \
+		$(BUILDER) /src/scripts/make-test-key.sh
 
 # Renders the brand's exports (PNG, PDF and outlined SVG) from its SVG
 # masters, in the builder container, which has rsvg-convert and the Inter font.
