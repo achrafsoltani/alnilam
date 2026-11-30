@@ -18,7 +18,7 @@ make iso
 
 The build first makes the project's own packages (see below), then the image. The image and its SHA-256 checksum are written to `out/`. The build then checks the image: its label, the presence and signatures of its boot files, the installer's package pool, the live system's packages, the system's identity and artwork, the installer's settings, and its device nodes. A build succeeds only if every check passes, and `make check` runs the checks again on their own.
 
-The first build downloads about 2 GiB of packages. It needs about 16 GiB of free space on the disk that holds the repository: 13 GiB for the build area and 2.8 GiB for the image. Podman's own storage needs about 1.17 GB for the builder and tester images together (607 MB and 688 MB, sharing a 124 MB Debian base); the builder includes Debian's packaging tools, for the project's own packages. Downloaded packages are cached in `build/`, so later builds are faster: with a warm cache, a build and its checks take 15 to 25 minutes on an 8-core, 16-thread desktop. Each build writes its own log in `build/`, and `build/build.log` points at the latest one. Because the build runs in a rootless container, some files in `build/` belong to Podman's subordinate user IDs, so remove the build area with `make clean` rather than with `rm`.
+The first build downloads about 2 GiB of packages. It needs about 16 GiB of free space on the disk that holds the repository: 13 GiB for the build area and 2.8 GiB for the image. Podman's own storage needs about 1.19 GB for the builder and tester images together (613 MB and 702 MB, sharing a 124 MB Debian base); the builder includes Debian's packaging tools, for the project's own packages, and GnuPG, which signs the package repository. Downloaded packages are cached in `build/`, so later builds are faster: with a warm cache, a build and its checks take 15 to 25 minutes on an 8-core, 16-thread desktop. Each build writes its own log in `build/`, and `build/build.log` points at the latest one. Because the build runs in a rootless container, some files in `build/` belong to Podman's subordinate user IDs, so remove the build area with `make clean` rather than with `rm`.
 
 ## Testing the image
 
@@ -38,17 +38,32 @@ make install-test FIRMWARE=secureboot GROUPS="essentials morocco"
 
 This installs the image with Calamares on an empty 40 GiB virtual disk, driving the installer with the keyboard and the mouse, as a person would. `GROUPS` names the software groups to choose on the installer's Software page, among `essentials`, `developer`, `engineering` and `morocco`; none is chosen by default. A small watcher started in the live session tells the test when the installer has unmounted its target. The test then boots the installed system and photographs a terminal that shows its identity, its boot loader and its packages, reinstalls GRUB as GRUB's own upgrades do, and boots once more. Every step is photographed into `out/install/<firmware>-<date>/`, next to the virtual disk. Under software emulation on an 8-core desktop, the whole test takes about an hour, of which the installation itself took 26 minutes with two software groups. With `NETWORK=off`, the machine has no network at all, which tests an offline installation; its results go to `out/install/<firmware>-offline-<date>/`. The test has passed on UEFI with Secure Boot, on UEFI and on BIOS, and on UEFI without a network, where the installer skips the chosen groups. A long test needs the host kept awake: `systemd-inhibit --what=sleep:idle make install-test …` prevents the host from suspending while the test runs.
 
+### Upgrade tests
+
+```sh
+make test-key
+make iso REPO_URL=http://10.0.2.2:8000/ REPO_KEY=build/test-key/alnilam-archive-keyring.pgp
+make install-test FIRMWARE=secureboot
+make upgrade-test
+```
+
+`make upgrade-test` checks that an installed system receives updates of Alnilam's packages from the project's package repository (see Updates below). `make test-key` makes a throwaway signing key in `build/test-key`, for tests only. An image built with that key and the address above, at which the test machines reach the test's web server, points installed systems at a test repository. The upgrade test signs that repository twice with the test key: once with the packages as the image has them, and once with every package at a later version, as an update would leave it. It then boots the latest system that `make install-test` installed, on an overlay that leaves its disk untouched, serves it both states in turn, and checks from inside it that APT verifies the repository, that it upgrades every Alnilam package, and that the system boots again. The screenshots and the guest's report go to `out/upgrade/`; `INSTALLED` names another installation, a folder of `out/install/`. The test has passed on a system installed under Secure Boot: APT verified the test repository and upgraded all three of Alnilam's packages on the system, the system kept its name and its diversions, and it booted again. It takes about half an hour under software emulation.
+
 The builds and the virtual machines may run on any of the host's CPUs. `CPUSET` keeps them on some of them, through their CPU affinity: for instance, `make iso CPUSET=0-3` builds on the first four CPUs only.
 
 ## The system's identity
 
-Two packages of the project's own, built from `packages/alnilam-base` with every image, give the system its name and its look. `alnilam-base` installs Alnilam's `/usr/lib/os-release` in place of Debian's, through a diversion that keeps Debian's copy aside, and makes Alnilam the dpkg vendor, with Debian as its parent. It also installs the logo as an icon, for os-release and KDE's About this System page. `alnilam-artwork` adds a theme pack for Debian's desktop-base, with the wallpaper and the lock screen, login and GRUB backgrounds, and a Plymouth boot splash. Removing either package brings Debian's files back. `make packages` builds them on their own, into `build/packages/`, together with the installer's settings.
+Two packages of the project's own, built from `packages/alnilam-base` with every image, give the system its name and its look. `alnilam-base` installs Alnilam's `/usr/lib/os-release` in place of Debian's, through a diversion that keeps Debian's copy aside, and makes Alnilam the dpkg vendor, with Debian as its parent. It also installs the logo as an icon, for os-release and KDE's About this System page. `alnilam-artwork` adds a theme pack for Debian's desktop-base, with the wallpaper and the lock screen, login and GRUB backgrounds, and a Plymouth boot splash. Removing either package brings Debian's files back. `make packages` builds them on their own, into `build/packages/`, together with the installer's settings and, when given a repository, its keyring package.
 
 ## The installer
 
 The live image installs itself with Calamares, using settings of its own, `calamares-settings-alnilam`, which are derived from Debian's `calamares-settings-debian` 13.0.13 and built from `packages/calamares-settings-alnilam`. They bring Alnilam's branding and an "Install Alnilam" launcher on the live desktop. A Software page offers four groups of additional packages, described in English, French and Arabic: essentials for newcomers, a developer workstation, engineering and science, and language support for Morocco. The chosen groups come from Debian's mirrors, so that step is skipped when the machine has no network connection, and the installation then goes ahead without them. Once the system is installed, a step of its own, which needs no network, removes the live session's packages from it.
 
 On installed systems GRUB carries Alnilam's name: its menu reads "Alnilam GNU/Linux", and it lives in `/EFI/alnilam` on the EFI system partition. Debian's signed GRUB, which Secure Boot needs, looks for its configuration in `/EFI/debian`, so the installer also writes a short `/EFI/debian/grub.cfg` that sends GRUB on to `/EFI/alnilam/grub.cfg`. A Debian system installed on the same partition would replace that file.
+
+## Updates
+
+Debian's mirrors provide every package of an Alnilam system except Alnilam's own. Those are to come from a package repository of the project's own, which carries them alone, with their source packages; it is not published yet. Given the repository's address and the file that holds its public key, `make iso REPO_URL=… REPO_KEY=…` builds one more package, `alnilam-archive-keyring`, and installs it in the image. It puts the key in `/usr/share/keyrings/alnilam-archive-keyring.pgp` and the repository's entry in `/etc/apt/sources.list.d/alnilam.sources`, whose `Signed-By` field makes APT trust that key for this repository alone. Without the two variables, the image has no repository. `scripts/build-repo.sh` builds the repository from the packages in `build/packages/`, with Debian's layout, and signs its index with GnuPG.
 
 ## Brand
 
@@ -60,4 +75,4 @@ Alnilam's scripts, packages and configuration are free software: you can redistr
 
 ## Relationship with Debian
 
-Alnilam is based on Debian and installs Debian's packages unmodified, from Debian's own mirrors, together with the packages built from this repository: `alnilam-base` and `alnilam-artwork`, and, on the live image only, the installer's settings. It is an independent project, neither affiliated with nor endorsed by the Debian project.
+Alnilam is based on Debian and installs Debian's packages unmodified, from Debian's own mirrors, together with the packages built from this repository: `alnilam-base` and `alnilam-artwork`, `alnilam-archive-keyring` when the image has a repository, and, on the live image only, the installer's settings. It is an independent project, neither affiliated with nor endorsed by the Debian project.
