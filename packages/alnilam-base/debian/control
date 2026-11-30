@@ -14,14 +14,19 @@ Description: identity of the Alnilam system
  system its name. It replaces Debian's /usr/lib/os-release with Alnilam's,
  through a diversion that keeps Debian's copy aside, and makes Alnilam the
  dpkg vendor, with Debian as its parent. It also installs Alnilam's logo as
- an icon, and points KDE's About this System page at it.
+ an icon, and points KDE's About this System page at it, introduces Alnilam
+ on the first page of KDE's Welcome Center, and makes Firefox ESR the
+ default web browser.
 
 Package: alnilam-artwork
 Architecture: all
-Depends: alnilam-base, desktop-base, plymouth, ${misc:Depends}
+Depends: alnilam-base, desktop-base, plymouth, sddm-theme-debian-breeze,
+ ${misc:Depends}
 Description: artwork of the Alnilam system
  Alnilam is a Linux distribution based on Debian. This package gives the
  system its look: a theme pack for desktop-base, with the wallpaper, lock
  screen, login and GRUB backgrounds, which takes over from Debian's through
- the desktop-theme alternative; and a Plymouth boot splash, made the default
- through a diversion of Plymouth's defaults file.
+ the desktop-theme alternative; a login screen theme, Debian's own with
+ Alnilam's logo, which takes over through the sddm-debian-theme alternative;
+ and a Plymouth boot splash, made the default through a diversion of
+ Plymouth's defaults file.

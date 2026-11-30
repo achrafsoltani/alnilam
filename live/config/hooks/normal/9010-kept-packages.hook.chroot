@@ -1,0 +1,16 @@
+#!/bin/sh
+# Marks packages that the live tasks bring in as chosen, so that installed
+# systems keep them. The installer removes the live packages, then runs
+# autoremove, which takes every package installed automatically that nothing
+# needs any more, as on Debian's own live images: here, laptop support with
+# Bluetooth and powertop, and lsb_release, lsof and time. Marking them after
+# the installation changes only their mark, where naming them in a package
+# list would add them to live-build's request to APT. scripts/check-iso.sh
+# and scripts/install-test.sh read the list below.
+set -e
+
+kept="task-laptop bluetooth powertop lsb-release lsof time"
+
+# The list holds several names, which the shell splits on purpose.
+# shellcheck disable=SC2086
+apt-mark manual ${kept}

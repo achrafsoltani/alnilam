@@ -37,6 +37,8 @@ for group in "${groups[@]}"; do
 	fi
 	group_packages+=("${found[@]}")
 done
+# The packages that installed systems keep from the live image.
+kept_packages="$(sed -n 's/^kept="\(.*\)"$/\1/p' /src/live/config/hooks/normal/9010-kept-packages.hook.chroot)"
 network="${NETWORK:-on}"
 case "${network}" in
 	on) suffix="" ;;
@@ -102,10 +104,10 @@ echo "Installation test: ${firmware} firmware, network ${network}, groups: ${gro
 # --- Phase 1: install from the live image -----------------------------------
 
 start live
-sleep 22
+# The boot menu starts the live system by itself after ten seconds.
+sleep 8
 snap live-menu
-press ret
-sleep 420
+sleep 434
 snap live-desktop
 
 # The watcher, then the installer, from the same terminal.
@@ -198,7 +200,7 @@ check_installed() {
 	press ret
 	sleep 20
 	snap "$1-system"
-	type_text "clear; od -An -tu1 /sys/firmware/efi/efivars/SecureBoot-*; dpkg -l live-boot calamares-settings-${DISTRO_ID} ${group_packages[*]} | tail -n +6; ls /etc/live /etc/xdg/kscreenlockerrc"
+	type_text "clear; od -An -tu1 /sys/firmware/efi/efivars/SecureBoot-*; dpkg -l live-boot calamares-settings-${DISTRO_ID} ${group_packages[*]} ${kept_packages} | tail -n +6; ls /etc/live /etc/xdg/kscreenlockerrc /etc/xdg/plasma-welcomerc"
 	press ret
 	sleep 20
 	snap "$1-packages"

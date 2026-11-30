@@ -6,6 +6,13 @@ task-kde-desktop
 # Guest tools for virtual machines, as on Debian's own live images.
 spice-vdagent
 
+# Choices that APT otherwise makes among Debian's alternatives, and once
+# made differently after an unrelated change to the project's packages:
+# GnuPG's passphrase prompts, in a terminal and on the desktop, the GNOME
+# keyring, and the fallback X terminal. Naming them keeps the choices that
+# the earlier images had made.
+pinentry-curses pinentry-gnome3 gnome-keyring xterm
+
 # Languages: English, French and Arabic.
 task-english
 task-french task-french-desktop task-french-kde-desktop

@@ -1,8 +1,9 @@
 #!/bin/bash
 # Checks a built image against what the project promises: its label, its boot
 # files and their signatures, the installer's package pool, the live system's
-# packages, the system's identity and artwork, the package repository when
-# the build has one, and real device nodes in its root filesystem. Runs inside the builder container, where /src is the
+# packages, the system's identity and artwork, its defaults, its boot menus,
+# the package repository when the build has one, and real device nodes in its
+# root filesystem. Runs inside the builder container, where /src is the
 # repository and /out holds the image.
 # An optional argument names the image's squashfs when it is already on disk,
 # which saves extracting it from the ISO. Exits with an error if any check fails.
@@ -178,6 +179,38 @@ has_line etc/calamares/modules/welcome.conf "        - internet"
 has_line "usr/share/applications/calamares-install-${DISTRO_ID}.desktop" "Name=Install ${DISTRO_NAME}"
 has_line etc/xdg/kscreenlockerrc "Autolock=false"
 
+# The defaults: the login screen's theme, Debian's own with Alnilam's logo;
+# Firefox ESR as the web browser; the Welcome Center's page about Alnilam, and
+# its live page, with the installer's button, in the live session; and the
+# tools that installed systems keep, which the image marks as chosen so that
+# the installer's autoremove leaves them.
+links_to etc/alternatives/sddm-debian-theme "/usr/share/sddm/themes/${DISTRO_ID}"
+links_to "usr/share/sddm/themes/${DISTRO_ID}/Main.qml" "../debian-breeze/Main.qml"
+has_line "usr/share/sddm/themes/${DISTRO_ID}/theme.conf" "logo=/usr/share/sddm/themes/${DISTRO_ID}/logo.svg"
+if system_file "usr/share/sddm/themes/${DISTRO_ID}/logo.svg" | grep -q '<svg'; then
+	pass "the login screen's logo is in place"
+else
+	fail "the login screen's logo is missing"
+fi
+for scheme in http https; do
+	has_line etc/xdg/mimeapps.list "x-scheme-handler/${scheme}=firefox-esr.desktop"
+done
+has_line usr/share/plasma/plasma-welcome/intro-customization.desktop "Icon=${DISTRO_ID}-logo"
+has_line etc/xdg/plasma-welcomerc "LiveEnvironment=true"
+has_line etc/xdg/plasma-welcomerc "LiveInstaller=calamares-install-${DISTRO_ID}"
+automatic="$(system_file var/lib/apt/extended_states | awk 'BEGIN { RS = "" }
+	/\nAuto-Installed: 1/ { split($0, lines, "\n"); sub(/^Package: /, "", lines[1]); print lines[1] }')"
+kept="$(sed -n 's/^kept="\(.*\)"$/\1/p' /src/live/config/hooks/normal/9010-kept-packages.hook.chroot)"
+for package in ${kept}; do
+	if ! grep -q "^${package}[[:space:]]" "${tmp}/filesystem.packages"; then
+		fail "the live system lacks ${package}"
+	elif grep -Fqx "${package}" <<< "${automatic}"; then
+		fail "${package} is marked as installed automatically, so the installer's autoremove would take it"
+	else
+		pass "${package} is marked as chosen, so installed systems keep it"
+	fi
+done
+
 # The boot splash must also be in the initrd, which starts with an
 # uncompressed archive of processor microcode, followed by the rest of the
 # initrd as one zstd-compressed archive.
@@ -204,6 +237,21 @@ if grep -Fqx 'title-text: ""' "${tmp}/theme.txt"; then
 	pass "the GRUB menu has no title"
 else
 	fail "the GRUB menu has a title: $(grep '^title-text' "${tmp}/theme.txt")"
+fi
+
+# Both boot menus start the live system after ten seconds: GRUB on UEFI, and
+# ISOLINUX, which counts in tenths of a second, on BIOS.
+extract /boot/grub/config.cfg "${tmp}/config.cfg"
+extract /isolinux/isolinux.cfg "${tmp}/isolinux.cfg"
+if grep -Fqx 'set timeout=10' "${tmp}/config.cfg"; then
+	pass "the GRUB menu starts its default entry after 10 seconds"
+else
+	fail "the GRUB menu has no 10-second timeout"
+fi
+if grep -Fqx 'timeout 100' "${tmp}/isolinux.cfg"; then
+	pass "the ISOLINUX menu starts its default entry after 10 seconds"
+else
+	fail "the ISOLINUX menu has no 10-second timeout"
 fi
 
 # The project's package repository, when the build was given one (REPO_URL and

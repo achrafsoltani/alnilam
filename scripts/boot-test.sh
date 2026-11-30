@@ -33,15 +33,15 @@ echo "Booting ${image} with ${firmware} firmware and ${accel} acceleration"
 qemu-system-x86_64 -machine "${machine}" "${qemu_args[@]}" &
 qemu=$!
 
-# Photograph the boot menu, then select its default entry: the menu waits for
-# a key.
-sleep 20
+# Photograph the boot menu while it counts down: it starts its default entry,
+# the live system, by itself after ten seconds. Under emulation the menu
+# appears within 2 seconds on BIOS and after about 6 on UEFI.
+sleep 8
 monitor "screendump ${shots}/menu.png -f png"
-press ret
 
 for ((i = 1; i <= minutes * 2; i++)); do
 	sleep 30
-	monitor "screendump ${shots}/$(printf '%04d' $((20 + i * 30)))s.png -f png"
+	monitor "screendump ${shots}/$(printf '%04d' $((8 + i * 30)))s.png -f png"
 done
 
 # Open a terminal with Plasma's shortcut and show how the guest booted:

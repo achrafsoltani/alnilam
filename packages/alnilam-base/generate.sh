@@ -13,12 +13,14 @@ base=build/alnilam-base
 art=build/alnilam-artwork
 theme="${art}/usr/share/desktop-base/alnilam-theme"
 splash="${art}/usr/share/plymouth/themes/alnilam"
+login="${art}/usr/share/sddm/themes/alnilam"
+welcome="${base}/usr/share/plasma/plasma-welcome"
 
 rm -rf build
 mkdir -p "${base}/usr/lib" "${base}/etc/dpkg/origins" "${base}/etc/skel/.config" \
-	"${base}/usr/share/icons/hicolor/scalable/apps" \
+	"${base}/etc/xdg" "${base}/usr/share/icons/hicolor/scalable/apps" "${welcome}" \
 	"${theme}/wallpaper/contents/images" "${theme}/lockscreen/contents/images" \
-	"${theme}/login" "${theme}/grub" "${splash}"
+	"${theme}/login" "${theme}/grub" "${splash}" "${login}"
 
 # --- alnilam-base: the system's identity -----------------------------------
 
@@ -61,6 +63,37 @@ for size in 48 64 128 256; do
 		-o "${base}/usr/share/icons/hicolor/${size}x${size}/apps/alnilam-logo.png"
 done
 
+# The browser that the panel's launcher and web links open. Debian's defaults
+# for KDE, plasma-desktop's /usr/share/applications/kde-mimeapps.list, name
+# Falkon, which Debian's KDE desktop does not install, so KDE falls back to
+# Konqueror. This file is read before that one and names Firefox ESR, which
+# the desktop task installs; users choose another browser in System Settings
+# as usual, and administrators can edit this file, a conffile.
+cat > "${base}/etc/xdg/mimeapps.list" <<EOF
+[Default Applications]
+x-scheme-handler/http=firefox-esr.desktop
+x-scheme-handler/https=firefox-esr.desktop
+text/html=firefox-esr.desktop
+application/xhtml+xml=firefox-esr.desktop
+EOF
+
+# The first page of KDE's Welcome Center: plasma-welcome shows this sentence
+# before its own text about Plasma and KDE, and the logo in place of KDE's
+# mascot. Without a URL, the image keeps KDE's link until Alnilam has a
+# website. The names stay in Latin script in the Arabic text, as in the
+# installer's own Arabic strings.
+cat > "${welcome}/intro-customization.desktop" <<EOF
+[Desktop Entry]
+Type=Application
+Name=Welcome to ${DISTRO_NAME}, a system built on Debian for people new to Linux, for developers and engineers, and for users in Morocco.
+Name[fr]=Bienvenue dans ${DISTRO_NAME}, un système fondé sur Debian pour qui découvre Linux, pour les développeurs et les ingénieurs, et pour les utilisateurs au Maroc.
+Name[ar]=مرحبًا بك في ${DISTRO_NAME}، نظام مبني على Debian للمبتدئين في Linux، وللمطوّرين والمهندسين، وللمستخدمين في المغرب.
+Icon=${DISTRO_ID}-logo
+Comment=${DISTRO_NAME} is the name of the central star of Orion's Belt.
+Comment[fr]=${DISTRO_NAME} est le nom de l'étoile centrale de la ceinture d'Orion.
+Comment[ar]=${DISTRO_NAME} هو اسم النجم الأوسط في حزام الجبّار.
+EOF
+
 # --- alnilam-artwork: a desktop-base theme pack ----------------------------
 
 # The same layout as Debian's own theme packs, because desktop-base's
@@ -91,6 +124,44 @@ sed 's|width="1920" height="1080" viewBox="0 0 1920 1080"|width="1600" height="1
 grep -q 'viewBox="240 0 1440 1080"' build/wallpaper-4x3.svg
 rsvg-convert -w 1600 -h 1200 build/wallpaper-4x3.svg -o "${theme}/grub/grub-4x3.png"
 ln -s ../../plymouth/themes/alnilam "${theme}/plymouth"
+
+# --- alnilam-artwork: the login screen --------------------------------------
+
+# Debian's login theme, debian-breeze from sddm-theme-debian-breeze, takes its
+# background from the active theme pack but names Debian's logo directly. This
+# theme is the same one with Alnilam's logo: it links to debian-breeze's QML,
+# which imports its parts from the breeze theme beside it, and only its
+# settings differ. It becomes SDDM's theme through the sddm-debian-theme
+# alternative (alnilam-artwork.postinst), whose link Debian's SDDM uses by
+# default.
+ln -s ../debian-breeze/Main.qml "${login}/Main.qml"
+cp artwork/alnilam-logo-dark-outlined.svg "${login}/logo.svg"
+rsvg-convert -w 640 -h 360 artwork/alnilam-wallpaper.svg -o "${login}/preview.png"
+cat > "${login}/theme.conf" <<EOF
+[General]
+showlogo=shown
+showClock=true
+logo=/usr/share/sddm/themes/${DISTRO_ID}/logo.svg
+type=image
+color=#0B1B33
+fontSize=10
+background=/usr/share/desktop-base/active-theme/login/background-nologo.svg
+EOF
+cat > "${login}/metadata.desktop" <<EOF
+[SddmGreeterTheme]
+Name=${DISTRO_NAME}
+Description=${DISTRO_NAME}'s login screen, Debian Breeze with ${DISTRO_NAME}'s logo
+Author=${DISTRO_NAME} project, after Debian Breeze by the KDE Visual Design Group and Debian artists
+License=GPL-2.0-or-later; logo and preview CC-BY-SA-4.0
+Type=sddm-theme
+Version=${DISTRO_VERSION}
+Screenshot=preview.png
+MainScript=Main.qml
+ConfigFile=theme.conf
+Theme-Id=${DISTRO_ID}
+Theme-API=2.0
+QtVersion=6
+EOF
 
 # --- alnilam-artwork: the Plymouth boot splash ------------------------------
 

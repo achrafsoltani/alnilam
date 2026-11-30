@@ -88,6 +88,23 @@ bind_devices chroot
 run lb binary
 run lb source
 
+# The packages that the live system gained and lost since the previous build.
+# Updates mostly change versions, which this ignores; a change in names comes
+# from an intended change, from an update such as a new kernel, or from APT
+# resolving Debian's alternatives differently, which no check looks at.
+package_names() {
+	cut -f 1 "$1" | sed 's/:.*//' | LC_ALL=C sort -u
+}
+current=binary/live/filesystem.packages
+previous=/work/previous-build.packages
+if [ -f "${previous}" ]; then
+	added="$(LC_ALL=C comm -13 <(package_names "${previous}") <(package_names "${current}") | xargs)"
+	removed="$(LC_ALL=C comm -23 <(package_names "${previous}") <(package_names "${current}") | xargs)"
+	echo "Packages added since the previous build: ${added:-none}" | tee -a "${log}"
+	echo "Packages removed since the previous build: ${removed:-none}" | tee -a "${log}"
+fi
+cp "${current}" "${previous}"
+
 image="${DISTRO_ID}-${DISTRO_VERSION}-amd64.hybrid.iso"
 mv -f "${image}" /out/
 cd /out

@@ -8,4 +8,5 @@ build/install-alnilam.png usr/share/pixmaps
 build/install-alnilam.png usr/share/icons/hicolor/256x256/apps
 conf/calamares-desktop-icon.desktop etc/xdg/autostart
 conf/kscreenlockerrc etc/xdg
+conf/plasma-welcomerc etc/xdg
 add-calamares-desktop-icon usr/bin

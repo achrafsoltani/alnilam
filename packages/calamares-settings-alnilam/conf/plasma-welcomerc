@@ -1,0 +1,8 @@
+# KDE's Welcome Center shows its live-environment page in the live session: a
+# welcome to the system, with a button that starts the installer, and none of
+# its settings pages. This file belongs to calamares-settings-alnilam, which
+# the installer removes from the installed system, where the Welcome Center
+# shows its usual first-login pages.
+[General]
+LiveEnvironment=true
+LiveInstaller=calamares-install-alnilam

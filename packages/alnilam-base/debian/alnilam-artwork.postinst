@@ -10,6 +10,14 @@ if [ "$1" = configure ]; then
 		desktop-theme /usr/share/desktop-base/alnilam-theme 60
 fi
 
+# The login screen's theme likewise: Debian's SDDM uses the theme that the
+# sddm-debian-theme alternative's link names, where Debian registers Breeze at
+# priority 30 and Debian Breeze at 60.
+if [ "$1" = configure ]; then
+	update-alternatives --install /usr/share/sddm/themes/debian-theme \
+		sddm-debian-theme /usr/share/sddm/themes/alnilam 70
+fi
+
 #DEBHELPER#
 
 exit 0

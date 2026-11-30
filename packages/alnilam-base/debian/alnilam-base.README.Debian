@@ -19,6 +19,16 @@ packages unmodified. Removing it undoes every change below.
   settings of every new user. Debian's settings, /etc/xdg/kcm-about-distrorc,
   are a conffile of desktop-base and are left as they are.
 
+/etc/xdg/mimeapps.list
+  Firefox ESR as the default web browser, for the panel's launcher and for
+  web links. Debian's defaults for KDE name Falkon, which is not installed,
+  so KDE would fall back to Konqueror. Choose another browser in System
+  Settings, under Default Applications.
+
+/usr/share/plasma/plasma-welcome/intro-customization.desktop
+  One sentence about Alnilam, in English, French and Arabic, and Alnilam's
+  logo on the first page of KDE's Welcome Center.
+
 GRUB
   On installed systems GRUB carries Alnilam's name: its menu reads "Alnilam
   GNU/Linux", and it lives in /EFI/alnilam, with a firmware boot entry named

@@ -26,6 +26,7 @@ License: GPL-2+
 Files: generate.sh
        calamares/modules/packagechooser.conf
        conf/kscreenlockerrc
+       conf/plasma-welcomerc
        helpers/calamares-efi-redirect
        helpers/calamares-remove-live
        calamares-modules/efi-redirect/*

@@ -24,6 +24,8 @@ Description: Alnilam's settings and branding for the Calamares installer
  package configures it for Alnilam: its branding and "Install Alnilam"
  launcher, a page for choosing groups of additional software, GRUB installed
  under Alnilam's name with a redirect for Debian's signed GRUB, and the
- removal of the live session's packages from the installed system.
+ removal of the live session's packages from the installed system. In the
+ live session it also keeps the screen from locking, and makes KDE's
+ Welcome Center show its live page, with a button that starts the installer.
  .
  It is derived from Debian's calamares-settings-debian 13.0.13.
