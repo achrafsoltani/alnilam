@@ -164,6 +164,33 @@ has_line etc/skel/.config/kcm-about-distrorc "LogoPath=${DISTRO_ID}-logo"
 links_to etc/alternatives/desktop-theme "/usr/share/desktop-base/${DISTRO_ID}-theme"
 has_line usr/share/plymouth/plymouthd.defaults "Theme=${DISTRO_ID}"
 
+# The text console's greetings, which the 9020 chroot hook writes. agetty
+# replaces \S in /etc/issue with os-release's PRETTY_NAME; /etc/issue.net
+# names the system; /etc/motd is Debian's notice with the system's name, and
+# must name Debian no more, even if Debian rewords its notice.
+has_line etc/os-release "PRETTY_NAME=\"${DISTRO_NAME} ${DISTRO_VERSION}\""
+if cmp -s <(system_file etc/issue) <(printf '\\S \\n \\l\n\n'); then
+	pass "/etc/issue greets with os-release's name: \S \n \l"
+else
+	fail "/etc/issue is not \S \n \l followed by an empty line"
+fi
+if cmp -s <(system_file etc/issue.net) <(printf '%s\n' "${DISTRO_NAME}"); then
+	pass "/etc/issue.net names ${DISTRO_NAME}"
+else
+	fail "/etc/issue.net does not name ${DISTRO_NAME} alone"
+fi
+motd="$(system_file etc/motd)"
+if [ "${motd}" = "$(system_file usr/share/base-files/motd | sed "s|Debian GNU/Linux|${DISTRO_NAME}|g")" ]; then
+	pass "/etc/motd is Debian's notice in ${DISTRO_NAME}'s name"
+else
+	fail "/etc/motd is not Debian's notice in ${DISTRO_NAME}'s name"
+fi
+if grep -Fq "${DISTRO_NAME}" <<< "${motd}" && ! grep -Fq Debian <<< "${motd}"; then
+	pass "/etc/motd names ${DISTRO_NAME}, not Debian"
+else
+	fail "/etc/motd does not name ${DISTRO_NAME}, or still names Debian"
+fi
+
 # The installer: Alnilam's branding, which also names GRUB; GRUB's EFI folder;
 # the jobs that record GRUB's disk for its upgrades on BIOS, redirect Debian's
 # signed GRUB and remove the live session;

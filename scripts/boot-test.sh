@@ -4,7 +4,8 @@
 # terminal in the guest and shows how the guest booted (whether through UEFI,
 # the kernel's lockdown state, and the firmware's Secure Boot variable), then
 # the system's identity, then the global theme in use and the settings of the
-# panel's launcher, then KDE's About this System page, then the bare desktop.
+# panel's launcher, then KDE's About this System page, then the bare desktop,
+# then the text console of the third virtual terminal.
 # Runs inside the tester container, where /src is the repository and /out
 # holds the image.
 # Arguments: the firmware (bios, uefi or secureboot) and the number of minutes
@@ -82,6 +83,13 @@ monitor "screendump ${shots}/about.png -f png"
 press meta_l d
 sleep 15
 monitor "screendump ${shots}/desktop.png -f png"
+
+# Last, the text console of the third virtual terminal, where the live user
+# is logged in by itself: the greeting above the login comes from /etc/issue,
+# and the notice after it from /etc/motd.
+press ctrl alt f3
+sleep 20
+monitor "screendump ${shots}/console.png -f png"
 
 kill "${qemu}"
 echo "Screenshots in ${shots}"

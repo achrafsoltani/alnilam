@@ -1,0 +1,21 @@
+#!/bin/sh
+# Writes the text console's greetings in the system's own name, where Debian's
+# files name Debian GNU/Linux. agetty shows /etc/issue above the login prompt
+# and replaces \S there with PRETTY_NAME from os-release, so that the console
+# names the system that os-release names; \n and \l stand for the host name
+# and the terminal, as in Debian's own file. /etc/issue.net greets remote
+# logins, which expand no such escapes, and pam_motd shows /etc/motd after a
+# login: Debian's notice, with the name changed. /etc/issue and
+# /etc/issue.net are configuration files of base-files: dpkg keeps these
+# changes through base-files' updates, and asks before replacing a file only
+# when an update changes Debian's own version of it. /etc/motd belongs to no
+# package: base-files' postinst copies it from /usr/share/base-files/motd
+# only when it is missing. scripts/check-iso.sh checks all three.
+set -e
+
+# shellcheck source=/dev/null
+. /usr/lib/os-release
+
+printf '\\S \\n \\l\n\n' > /etc/issue
+printf '%s\n' "${NAME}" > /etc/issue.net
+sed "s|Debian GNU/Linux|${NAME}|g" /usr/share/base-files/motd > /etc/motd
