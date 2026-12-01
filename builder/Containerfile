@@ -1,8 +1,9 @@
 # Build environment for the live image: Debian 13 with Debian's own live-build,
 # debhelper and rsvg-convert for the project's own packages, the tools that
 # scripts/check-iso.sh uses to inspect the result, the Inter font, with which
-# make brand renders the brand's masters, and GnuPG, which signs the package
-# repository (apt-utils' apt-ftparchive writes its indices).
+# make brand renders the brand's masters, GnuPG, which signs the package
+# repository (apt-utils' apt-ftparchive writes its indices), and netpbm, for
+# the global theme's JPEG preview.
 # Building inside this container makes the result independent of the host
 # distribution and of whichever live-build version the host packages.
 FROM docker.io/library/debian:trixie
@@ -14,4 +15,11 @@ RUN apt-get update \
         build-essential debhelper librsvg2-bin \
         xorriso squashfs-tools sbsigntool zstd \
         fonts-inter gpg gpg-agent \
+ && rm -rf /var/lib/apt/lists/*
+
+# Plasma takes a global theme's full-screen preview from a JPEG file, which
+# rsvg-convert cannot write: netpbm converts its PNG. A layer of its own, so
+# that the one above stays cached.
+RUN apt-get update \
+ && apt-get install --yes --no-install-recommends netpbm \
  && rm -rf /var/lib/apt/lists/*

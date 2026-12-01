@@ -3,9 +3,10 @@
 # every 30 seconds, to check that the live desktop starts. It then opens a
 # terminal in the guest and shows how the guest booted (whether through UEFI,
 # the kernel's lockdown state, and the firmware's Secure Boot variable), then
-# the system's identity, then KDE's About this System page, then the bare
-# desktop. Runs inside the tester container, where /src is the repository and
-# /out holds the image.
+# the system's identity, then the global theme in use and the settings of the
+# panel's launcher, then KDE's About this System page, then the bare desktop.
+# Runs inside the tester container, where /src is the repository and /out
+# holds the image.
 # Arguments: the firmware (bios, uefi or secureboot) and the number of minutes
 # of screenshots before the terminal checks.
 set -euo pipefail
@@ -61,6 +62,14 @@ type_text "clear; hostname; getent passwd user; cat /etc/os-release; readlink /e
 press ret
 sleep 15
 monitor "screendump ${shots}/identity.png -f png"
+
+# The global theme that Plasma's startup applied for the live user, the
+# configuration folders it read the choice from, and the settings of the
+# panel's launcher, where the theme's setup script writes the button's icon.
+type_text "clear; echo \$XDG_CONFIG_DIRS; cat \$HOME/.config/kdedefaults/package; echo; grep -e plugin=org.kde.plasma.kickoff -e icon= \$HOME/.config/plasma-org.kde.plasma.desktop-appletsrc"
+press ret
+sleep 15
+monitor "screendump ${shots}/launcher.png -f png"
 
 # KDE's About this System page, which reads os-release and kcm-about-distrorc.
 type_text "kinfocenter"

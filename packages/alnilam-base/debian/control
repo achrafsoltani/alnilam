@@ -2,7 +2,7 @@ Source: alnilam-base
 Section: misc
 Priority: optional
 Maintainer: Alnilam project <packages@alnilam.invalid>
-Build-Depends: debhelper-compat (= 13), librsvg2-bin
+Build-Depends: debhelper-compat (= 13), librsvg2-bin, netpbm
 Standards-Version: 4.7.2
 Rules-Requires-Root: no
 
@@ -28,5 +28,7 @@ Description: artwork of the Alnilam system
  screen, login and GRUB backgrounds, which takes over from Debian's through
  the desktop-theme alternative; a login screen theme, Debian's own with
  Alnilam's logo, which takes over through the sddm-debian-theme alternative;
- and a Plymouth boot splash, made the default through a diversion of
- Plymouth's defaults file.
+ a Plymouth boot splash, made the default through a diversion of Plymouth's
+ defaults file; and a global theme for KDE Plasma, Debian's own with
+ Alnilam's logo on the button of the application launchers, made the
+ default through a diversion of desktop-base's KDE settings.

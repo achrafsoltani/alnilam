@@ -28,6 +28,23 @@ Comment: Adapted from Plymouth's example script theme,
  those of Plymouth's own copyright file for its files.
 License: GPL-2+
 
+Files: theme/look-and-feel/*
+Copyright: 2002, Colin Walters <walters@debian.org>
+           2004-2005, Gustavo Noronha Silva <kov@debian.org>
+           2006-2007, Gustavo Franco <stratus@debian.org>
+           2006-2008, Fathi Boudra <fabo@debian.org>
+           2006-2008, Loïc Minier <lool@dooz.org>
+           2006-2014, Josselin Mouette <joss@debian.org>
+           2006-2016, Yves-Alexis Perez <corsac@debian.org>
+           2012, Eshat Cakar <info@eshat.de>
+           2012, Paul Tagliamonte <paultag@debian.org>
+           2014-2019, Aurélien COUDERC <coucouf@debian.org>
+           2012-2025, Jonathan Carter <jcc@debian.org>
+Comment: Copied unchanged from Debian's global theme for Plasma,
+ defaults/kde/plasma/look-and-feel/org.debian.desktop/contents/ in
+ desktop-base 13.0.4, whose copyright file names these holders for its files.
+License: GPL-2+
+
 License: GPL-2+
  This program is free software; you can redistribute it and/or modify it under
  the terms of the GNU General Public License as published by the Free Software

@@ -6,10 +6,18 @@ set -e
 # Ceratopsian theme, is kept aside as plymouthd.defaults.debian. It is not a
 # conffile, so Debian Policy allows the diversion; the conffile
 # /etc/plymouth/plymouthd.conf is left to the administrator.
+#
+# Plasma likewise takes its global theme from KDE's settings, where
+# desktop-base's copy names Debian's theme; that copy is not a conffile
+# either, and is kept aside as kdeglobals.debian. Settings in /etc/xdg and in
+# each user's own files still take precedence over it.
 if [ "$1" = install ] || [ "$1" = upgrade ]; then
 	dpkg-divert --package alnilam-artwork --add --rename \
 		--divert /usr/share/plymouth/plymouthd.defaults.debian \
 		/usr/share/plymouth/plymouthd.defaults
+	dpkg-divert --package alnilam-artwork --add --rename \
+		--divert /usr/share/desktop-base/kf5-settings/kdeglobals.debian \
+		/usr/share/desktop-base/kf5-settings/kdeglobals
 fi
 
 #DEBHELPER#

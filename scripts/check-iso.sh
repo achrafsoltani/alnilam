@@ -147,7 +147,8 @@ has_line "etc/dpkg/origins/${DISTRO_ID}" "Vendor: ${DISTRO_NAME}"
 has_line "etc/dpkg/origins/${DISTRO_ID}" "Parent: Debian"
 diversions="$(system_file var/lib/dpkg/diversions | paste - - -)"
 for diversion in "/usr/lib/os-release	/usr/lib/os-release.debian	alnilam-base" \
-	"/usr/share/plymouth/plymouthd.defaults	/usr/share/plymouth/plymouthd.defaults.debian	alnilam-artwork"; do
+	"/usr/share/plymouth/plymouthd.defaults	/usr/share/plymouth/plymouthd.defaults.debian	alnilam-artwork" \
+	"/usr/share/desktop-base/kf5-settings/kdeglobals	/usr/share/desktop-base/kf5-settings/kdeglobals.debian	alnilam-artwork"; do
 	if grep -Fqx "${diversion}" <<< "${diversions}"; then
 		pass "${diversion%%	*} is diverted by ${diversion##*	}"
 	else
@@ -210,6 +211,68 @@ for package in ${kept}; do
 		pass "${package} is marked as chosen, so installed systems keep it"
 	fi
 done
+
+# The global theme: Alnilam's, which desktop-base's settings now name and no
+# file in /etc/xdg overrides, those settings being Debian's otherwise; the
+# theme's defaults and layout, which are Debian's; its scripts, which give
+# each new launcher Alnilam's logo, with nothing of the package in Debian's
+# theme; its previews; the launchers' setting that the scripts write; and the
+# logo, installed as an icon.
+lnf="usr/share/plasma/look-and-feel/${DISTRO_ID}.desktop"
+debian_lnf="usr/share/plasma/look-and-feel/org.debian.desktop"
+has_line usr/share/desktop-base/kf5-settings/kdeglobals "LookAndFeelPackage=${DISTRO_ID}.desktop"
+if [ "$(system_file usr/share/desktop-base/kf5-settings/kdeglobals | grep -v '^LookAndFeelPackage=' || true)" = \
+	"$(system_file usr/share/desktop-base/kf5-settings/kdeglobals.debian | grep -v '^LookAndFeelPackage=' || true)" ]; then
+	pass "desktop-base's KDE settings are Debian's apart from the global theme"
+else
+	fail "desktop-base's KDE settings differ from Debian's beyond the global theme"
+fi
+if grep -q '^LookAndFeelPackage=' <<< "$(system_file etc/xdg/kdeglobals)"; then
+	fail "/etc/xdg/kdeglobals chooses another global theme"
+else
+	pass "/etc/xdg/kdeglobals chooses no other global theme"
+fi
+has_line "${lnf}/metadata.json" "        \"Id\": \"${DISTRO_ID}.desktop\","
+for file in defaults layouts/org.kde.plasma.desktop-layout.js; do
+	ours="$(system_file "${lnf}/contents/${file}")"
+	if [ -n "${ours}" ] && [ "${ours}" = "$(system_file "${debian_lnf}/contents/${file}")" ]; then
+		pass "the ${DISTRO_NAME} theme's ${file} is Debian's"
+	else
+		fail "the ${DISTRO_NAME} theme's ${file} is missing or differs from Debian's"
+	fi
+done
+artwork_files="$(system_file var/lib/dpkg/info/alnilam-artwork.list)"
+if ! grep -qx "/${lnf}/metadata.json" <<< "${artwork_files}"; then
+	fail "alnilam-artwork does not install the ${DISTRO_NAME} theme"
+elif grep -q "^/${debian_lnf}/" <<< "${artwork_files}"; then
+	fail "alnilam-artwork installs files into Debian's theme"
+else
+	pass "alnilam-artwork installs the ${DISTRO_NAME} theme, and nothing into Debian's"
+fi
+for preview in "preview.png:PNG image data" "fullscreenpreview.jpg:JPEG image data"; do
+	kind="$(system_file "${lnf}/contents/previews/${preview%%:*}" | file -b - || true)"
+	if [[ "${kind}" == "${preview#*:}"* ]]; then
+		pass "the theme's ${preview%%:*} is ${kind}"
+	else
+		fail "the theme's ${preview%%:*} is ${kind:-missing}, not ${preview#*:}"
+	fi
+done
+for widget in kickoff kicker; do
+	has_line "${lnf}/contents/plasmoidsetupscripts/org.kde.plasma.${widget}.js" \
+		"applet.writeConfig(\"icon\", \"${DISTRO_ID}-logo\");"
+	general="$(system_file "usr/share/plasma/plasmoids/org.kde.plasma.${widget}/contents/config/main.xml" |
+		sed -n '/<group name="General">/,/<\/group>/p')"
+	if grep -q '<entry name="icon" type="String">' <<< "${general}"; then
+		pass "the ${widget} launcher takes its button's icon from its setting General/icon"
+	else
+		fail "the ${widget} launcher no longer has the setting General/icon"
+	fi
+done
+if system_file "usr/share/icons/hicolor/scalable/apps/${DISTRO_ID}-logo.svg" | grep -q '<svg'; then
+	pass "the ${DISTRO_ID}-logo icon is installed"
+else
+	fail "the ${DISTRO_ID}-logo icon is missing"
+fi
 
 # The boot splash must also be in the initrd, which starts with an
 # uncompressed archive of processor microcode, followed by the rest of the

@@ -178,3 +178,75 @@ Theme=alnilam
 ShowDelay=0
 DeviceTimeout=8
 EOF
+
+# --- alnilam-artwork: the global theme for Plasma ---------------------------
+
+# A global theme of Alnilam's own, which System Settings lists as Alnilam:
+# Debian's, org.debian.desktop from desktop-base, with Alnilam's logo on the
+# start menu's button. Its defaults (Breeze's style with light windows and a
+# dark panel) and its layout script are copies of Debian's, which
+# scripts/check-iso.sh compares with Debian's own; whatever else a global
+# theme can hold, such as the splash and the lock screen, Plasma takes from
+# Breeze's theme, as it does for Debian's.
+lnf="${art}/usr/share/plasma/look-and-feel/${DISTRO_ID}.desktop"
+mkdir -p "${lnf}/contents/layouts" "${lnf}/contents/plasmoidsetupscripts" "${lnf}/contents/previews"
+cat > "${lnf}/metadata.json" <<EOF
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "${DISTRO_NAME} project"
+            }
+        ],
+        "Category": "",
+        "Description": "Debian Breeze, with ${DISTRO_NAME}'s logo on the start menu",
+        "Description[fr]": "Debian Breeze, avec le logo ${DISTRO_NAME} sur le menu de démarrage",
+        "Description[ar]": "Debian Breeze، مع شعار ${DISTRO_NAME} على قائمة البدء",
+        "Id": "${DISTRO_ID}.desktop",
+        "License": "GPL-2.0-or-later",
+        "Name": "${DISTRO_NAME}"
+    }
+}
+EOF
+cp theme/look-and-feel/defaults "${lnf}/contents/defaults"
+cp theme/look-and-feel/org.kde.plasma.desktop-layout.js "${lnf}/contents/layouts/"
+
+# KDE's two application launchers, the Application Launcher (kickoff) and the
+# Application Menu (kicker), show on their button the icon that their setting
+# General/icon names, KDE's start-here-kde-symbolic by default. Plasma runs
+# the global theme's plasmoidsetupscripts/<widget>.js whenever it creates
+# that widget: on the panel of a user's first session, and when a user adds a
+# launcher or switches to the other one; it does not run them when it
+# restores a saved panel, so an icon that a user chooses stays.
+for widget in kickoff kicker; do
+	cat > "${lnf}/contents/plasmoidsetupscripts/org.kde.plasma.${widget}.js" <<EOF
+// ${DISTRO_NAME}'s logo on the button of a new launcher.
+applet.currentConfigGroup = ["General"];
+applet.writeConfig("icon", "${DISTRO_ID}-logo");
+EOF
+done
+
+# The previews that System Settings shows: the wallpaper, at Debian's sizes.
+# Plasma reads the full-screen one as JPEG, which netpbm writes.
+rsvg-convert -w 640 -h 360 artwork/alnilam-wallpaper.svg -o "${lnf}/contents/previews/preview.png"
+rsvg-convert -w 1920 -h 1080 artwork/alnilam-wallpaper.svg -o build/fullscreenpreview.png
+pngtopam build/fullscreenpreview.png | pnmtojpeg -quality=90 > "${lnf}/contents/previews/fullscreenpreview.jpg"
+
+# Plasma's startup takes the global theme from LookAndFeelPackage in KDE's
+# settings, kdeglobals, where Debian names its own in a copy that desktop-base
+# adds to the folders of system settings (its env.sh, for Plasma sessions).
+# That copy, which is not a conffile, is diverted to kdeglobals.debian
+# (alnilam-artwork.preinst); this one is Debian's except for the theme. The
+# usual place, /etc/xdg/kdeglobals, belongs in Debian to plasma-mobile-tweaks.
+mkdir -p "${art}/usr/share/desktop-base/kf5-settings"
+cat > "${art}/usr/share/desktop-base/kf5-settings/kdeglobals" <<EOF
+[General]
+XftAntialias=true
+XftHintStyle=hintslight
+XftSubPixel=rgb
+BrowserApplication=firefox-esr.desktop
+
+[KDE]
+LookAndFeelPackage=${DISTRO_ID}.desktop
+EOF
