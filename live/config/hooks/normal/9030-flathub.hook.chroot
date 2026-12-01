@@ -1,0 +1,36 @@
+#!/bin/sh
+# Offers Flathub's applications in Discover. Flatpak adds a remote by itself
+# from a file in /etc/flatpak/remotes.d, once, when the system installation
+# is first used, and a remote that a user removes later stays removed. The
+# file comes from Flathub, and the build stops unless the key in it is
+# Flathub's signing key, whose fingerprint scripts/check-iso.sh checks again.
+# The system installation is then created here, as root, which applies the
+# file at once: done later by an ordinary user, it would go through Flatpak's
+# privileged helper, which may ask for a password.
+set -e
+
+fingerprint=6E5C05D979C76DAF93C081354184DD4D907A7CAE
+file=/etc/flatpak/remotes.d/flathub.flatpakrepo
+
+mkdir -p /etc/flatpak/remotes.d
+curl --fail --silent --show-error --location --proto '=https' \
+	--output "${file}" https://dl.flathub.org/repo/flathub.flatpakrepo
+chmod 644 "${file}"
+
+# GnuPG reads the key in a home of its own, which leaves nothing behind.
+GNUPGHOME="$(mktemp -d)"
+export GNUPGHOME
+found="$(sed -n 's/^GPGKey=//p' "${file}" | base64 -d \
+	| gpg --show-keys --with-colons 2> /dev/null \
+	| awk -F: '$1 == "fpr" { print $10; exit }')"
+rm -rf "${GNUPGHOME}"
+if [ "${found}" != "${fingerprint}" ]; then
+	echo "Flathub's file holds the key ${found:-none}, not ${fingerprint}" >&2
+	rm -f "${file}"
+	exit 1
+fi
+
+if ! flatpak remotes --system --columns=name | grep -qx flathub; then
+	echo "Flatpak's system installation did not take Flathub's remote" >&2
+	exit 1
+fi

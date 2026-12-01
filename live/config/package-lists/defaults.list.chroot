@@ -1,0 +1,14 @@
+# Additions to Debian's KDE desktop, which every installed system keeps.
+
+# Security by default: a firewall, on from the first boot, and Debian's
+# updates, installed every day without asking. The answers that switch both
+# on are in live/config/preseed/alnilam.cfg.chroot.
+ufw unattended-upgrades
+
+# Everyday use: VLC, for every audio and video format; Carlito and Caladea,
+# free fonts with the metrics of Calibri and Cambria, so that documents set
+# in those keep their layout; and Flatpak, with Discover's backend for it,
+# for Flathub's applications, which live/config/hooks/normal/9030-flathub.hook.chroot
+# offers.
+vlc fonts-crosextra-carlito fonts-crosextra-caladea
+flatpak plasma-discover-backend-flatpak

@@ -1,0 +1,13 @@
+# Answers to questions that packages ask when they are installed. live-build
+# gives them to debconf before it installs the live system's packages, and
+# installed systems keep the result.
+
+# ufw: on from the first boot, with its default policy, which refuses incoming
+# connections, and with the ports of KDE Connect, which pairs phones.
+ufw	ufw/enable	boolean	true
+ufw	ufw/allow_custom_ports	string	1714:1764/tcp 1714:1764/udp
+
+# unattended-upgrades: install Debian's updates every day. This is the
+# package's own default, stated here so that a change of it cannot pass
+# unnoticed.
+unattended-upgrades	unattended-upgrades/enable_auto_updates	boolean	true

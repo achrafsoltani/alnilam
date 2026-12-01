@@ -5,7 +5,8 @@
 # the kernel's lockdown state, and the firmware's Secure Boot variable), then
 # the system's identity, then the global theme in use and the settings of the
 # panel's launcher, then KDE's About this System page, then the bare desktop,
-# then the text console of the third virtual terminal.
+# then the text console of the third virtual terminal, and on it the
+# protections in force.
 # Runs inside the tester container, where /src is the repository and /out
 # holds the image.
 # Arguments: the firmware (bios, uefi or secureboot) and the number of minutes
@@ -90,6 +91,14 @@ monitor "screendump ${shots}/desktop.png -f png"
 press ctrl alt f3
 sleep 20
 monitor "screendump ${shots}/console.png -f png"
+
+# On that console, the protections in force on the running system: the
+# kernel's settings that alnilam-base adds, the firewall's state and rules,
+# and Flatpak's remotes.
+type_text "clear; grep . /proc/sys/kernel/yama/ptrace_scope /proc/sys/kernel/kptr_restrict /proc/sys/kernel/kexec_load_disabled /proc/sys/dev/tty/ldisc_autoload /proc/sys/net/ipv4/conf/all/accept_redirects /proc/sys/net/ipv4/conf/all/send_redirects; systemctl is-active ufw; sudo ufw status; flatpak remotes"
+press ret
+sleep 20
+monitor "screendump ${shots}/security.png -f png"
 
 kill "${qemu}"
 echo "Screenshots in ${shots}"

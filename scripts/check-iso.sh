@@ -191,6 +191,50 @@ else
 	fail "/etc/motd does not name ${DISTRO_NAME}, or still names Debian"
 fi
 
+# Security and everyday defaults (defaults.list.chroot and the answers in
+# alnilam.cfg.chroot): their packages; ufw on; Debian's updates every day;
+# the kernel's settings that alnilam-base adds; and Flathub's remote, whose
+# key must be Flathub's own.
+for package in ufw unattended-upgrades vlc fonts-crosextra-carlito fonts-crosextra-caladea \
+	flatpak plasma-discover-backend-flatpak; do
+	if grep -q "^${package}[[:space:]]" "${tmp}/filesystem.packages"; then
+		pass "the live system has ${package}"
+	else
+		fail "the live system lacks ${package}"
+	fi
+done
+has_line etc/ufw/ufw.conf "ENABLED=yes"
+has_line etc/default/ufw 'DEFAULT_INPUT_POLICY="DROP"'
+links_to etc/systemd/system/multi-user.target.wants/ufw.service /usr/lib/systemd/system/ufw.service
+for protocol in tcp udp; do
+	has_line etc/ufw/user.rules "### tuple ### allow ${protocol} 1714:1764 0.0.0.0/0 any 0.0.0.0/0 in"
+	has_line etc/ufw/user6.rules "### tuple ### allow ${protocol} 1714:1764 ::/0 any ::/0 in"
+done
+has_line etc/apt/apt.conf.d/20auto-upgrades 'APT::Periodic::Update-Package-Lists "1";'
+has_line etc/apt/apt.conf.d/20auto-upgrades 'APT::Periodic::Unattended-Upgrade "1";'
+for setting in "kernel.yama.ptrace_scope = 1" "kernel.kptr_restrict = 1" \
+	"kernel.kexec_load_disabled = 1" "dev.tty.ldisc_autoload = 0" \
+	"net.ipv4.conf.all.accept_redirects = 0" "net.ipv4.conf.default.accept_redirects = 0" \
+	"net.ipv4.conf.all.secure_redirects = 0" "net.ipv4.conf.default.secure_redirects = 0" \
+	"net.ipv6.conf.all.accept_redirects = 0" "net.ipv6.conf.default.accept_redirects = 0" \
+	"net.ipv4.conf.all.send_redirects = 0" "net.ipv4.conf.default.send_redirects = 0"; do
+	has_line "usr/lib/sysctl.d/60-${DISTRO_ID}-hardening.conf" "${setting}"
+done
+flathub=etc/flatpak/remotes.d/flathub.flatpakrepo
+has_line "${flathub}" "Url=https://dl.flathub.org/repo/"
+for line in '[remote "flathub"]' "url=https://dl.flathub.org/repo/" "gpg-verify=true" "xa.applied-remotes=flathub;"; do
+	has_line var/lib/flatpak/repo/config "${line}"
+done
+key="$(system_file "${flathub}" | sed -n 's/^GPGKey=//p')"
+base64 -d <<< "${key}" > "${tmp}/flathub.gpg" 2> /dev/null || true
+fingerprint="$(GNUPGHOME="$(mktemp -d -p "${tmp}")" gpg --show-keys --with-colons "${tmp}/flathub.gpg" 2> /dev/null \
+	| awk -F: '$1 == "fpr" { print $10; exit }' || true)"
+if [ "${fingerprint}" = 6E5C05D979C76DAF93C081354184DD4D907A7CAE ]; then
+	pass "/${flathub} holds Flathub's key, ${fingerprint}"
+else
+	fail "/${flathub} holds the key ${fingerprint:-none}, not Flathub's"
+fi
+
 # The installer: Alnilam's branding, which also names GRUB; GRUB's EFI folder;
 # the jobs that record GRUB's disk for its upgrades on BIOS, redirect Debian's
 # signed GRUB and remove the live session;

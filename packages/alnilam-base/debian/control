@@ -16,7 +16,10 @@ Description: identity of the Alnilam system
  dpkg vendor, with Debian as its parent. It also installs Alnilam's logo as
  an icon, and points KDE's About this System page at it, introduces Alnilam
  on the first page of KDE's Welcome Center, and makes Firefox ESR the
- default web browser.
+ default web browser. It also tightens some of the kernel's settings
+ beyond Debian's own: a program may inspect only its own descendants,
+ kernel addresses stay hidden, no other kernel may be started from the
+ running one, and ICMP redirects are neither followed nor sent.
 
 Package: alnilam-artwork
 Architecture: all

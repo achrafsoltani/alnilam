@@ -94,6 +94,47 @@ Comment[fr]=${DISTRO_NAME} est le nom de l'étoile centrale de la ceinture d'Ori
 Comment[ar]=${DISTRO_NAME} هو اسم النجم الأوسط في حزام الجبّار.
 EOF
 
+# Kernel settings beyond Debian's own, which systemd-sysctl applies at every
+# boot (sysctl.d(5)). The file explains each one to the people who read it.
+mkdir -p "${base}/usr/lib/sysctl.d"
+cat > "${base}/usr/lib/sysctl.d/60-${DISTRO_ID}-hardening.conf" <<EOF
+# ${DISTRO_NAME}'s kernel settings, beyond Debian's own. To change one, write
+# it in a file of the same name in /etc/sysctl.d, which then replaces this
+# file, or in a file of /etc/sysctl.d whose name sorts after this one's.
+
+# A program may inspect the memory of its own descendants only, or of a
+# program that allows it, as KDE's crash reporter is allowed: a program that
+# runs in a user's name cannot read the memory of the user's other programs.
+# A debugger can still start a program, but attaching it to one that is
+# already running needs root. Debian leaves this protection, Yama's ptrace
+# scope, switched off.
+kernel.yama.ptrace_scope = 1
+
+# Kernel addresses that the kernel would show are replaced with zeros for
+# processes without the CAP_SYSLOG capability.
+kernel.kptr_restrict = 1
+
+# No other kernel may be started from the running one (kexec); undoing this
+# needs a reboot.
+kernel.kexec_load_disabled = 1
+
+# Only a process that may load kernel modules can make a terminal load the
+# module of a line discipline, a path that past attacks on the kernel used.
+dev.tty.ldisc_autoload = 0
+
+# ICMP redirects are neither followed nor sent, so that another machine on
+# the same network cannot reroute this one's traffic. ufw's own settings do
+# the same while the firewall runs; these hold without it.
+net.ipv4.conf.all.accept_redirects = 0
+net.ipv4.conf.default.accept_redirects = 0
+net.ipv4.conf.all.secure_redirects = 0
+net.ipv4.conf.default.secure_redirects = 0
+net.ipv6.conf.all.accept_redirects = 0
+net.ipv6.conf.default.accept_redirects = 0
+net.ipv4.conf.all.send_redirects = 0
+net.ipv4.conf.default.send_redirects = 0
+EOF
+
 # --- alnilam-artwork: a desktop-base theme pack ----------------------------
 
 # The same layout as Debian's own theme packs, because desktop-base's
