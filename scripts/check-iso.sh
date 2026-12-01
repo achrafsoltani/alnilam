@@ -263,6 +263,17 @@ if system_file "usr/share/sddm/themes/${DISTRO_ID}/logo.svg" | grep -q '<svg'; t
 	pass "the login screen's logo is in place"
 else
 	fail "the login screen's logo is missing"
+# The partition module: encryption ticked by default, LUKS1, and no other
+# setting, so that Calamares' own defaults, its swap among them, still apply.
+for line in "enableLuksAutomatedPartitioning: true" "preCheckEncryption: true" "luksGeneration: luks1"; do
+	has_line etc/calamares/modules/partition.conf "${line}"
+done
+settings="$(system_file etc/calamares/modules/partition.conf | grep -c -v -E '^[[:space:]]*(#|$)' || true)"
+if [ "${settings}" = 3 ]; then
+	pass "/etc/calamares/modules/partition.conf sets nothing else"
+else
+	fail "/etc/calamares/modules/partition.conf has ${settings} settings, not 3"
+fi
 fi
 for scheme in http https; do
 	has_line etc/xdg/mimeapps.list "x-scheme-handler/${scheme}=firefox-esr.desktop"

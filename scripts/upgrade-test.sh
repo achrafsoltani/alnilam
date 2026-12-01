@@ -91,6 +91,18 @@ stop() {
 	kill "${httpd}" 2> /dev/null || true
 }
 
+# Unlocks the disk at GRUB's prompt, a given number of seconds after the
+# machine starts, when the installation test encrypted it, which it marks in
+# the installation's folder: unlock <name of the boot> <seconds>.
+unlock() {
+	if [ -e "${installed}/encrypted" ]; then
+		sleep "$2"
+		snap "$1-passphrase"
+		type_text "${password}"
+		press ret
+	fi
+}
+
 # Logs in once the system has booted and opens a terminal: log_in <name of the
 # boot, for the screenshots>.
 log_in() {
@@ -133,6 +145,7 @@ wait_for() {
 
 echo "Upgrade test: ${name}, ${firmware} firmware, in ${dir}"
 start
+unlock first 40
 log_in first
 # The check script comes from the test's web server, like the repository.
 type_text "/usr/lib/apt/apt-helper download-file http://10.0.2.2:8000/upgrade-check.sh /var/tmp/upgrade-check.sh"
@@ -149,6 +162,7 @@ wait_for "STEP upgrade END" 60 || { stop; exit 1; }
 snap upgraded
 
 as_root reboot
+unlock second 120
 log_in second
 as_root "sh /var/tmp/upgrade-check.sh rebooted"
 wait_for "STEP rebooted END" 30 || { stop; exit 1; }

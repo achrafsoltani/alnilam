@@ -7,7 +7,10 @@
 # uefi or secureboot), and the software groups to choose, among essentials,
 # developer, engineering and morocco (none by default). With NETWORK=off in
 # the environment, the machine has no network at all, and the screenshots go
-# to /out/install/<firmware>-offline-<date>/.
+# to /out/install/<firmware>-offline-<date>/. The installer's encryption box
+# is ticked by default, and the test types the passphrase on the Partitions
+# page and at GRUB's prompt on every boot; ENCRYPT=off unticks it, and the
+# screenshots then go to /out/install/<firmware>-unencrypted-<date>/.
 #
 # The installer is driven with the keyboard and the mouse, at positions
 # measured on its pages at the live desktop's size, 1280 by 800. The guest
@@ -45,6 +48,12 @@ case "${network}" in
 	off) suffix="-offline" ;;
 	*) echo "NETWORK must be on or off, not ${network}" >&2; exit 2 ;;
 esac
+encrypt="${ENCRYPT:-on}"
+case "${encrypt}" in
+	on) ;;
+	off) suffix="${suffix}-unencrypted" ;;
+	*) echo "ENCRYPT must be on or off, not ${encrypt}" >&2; exit 2 ;;
+esac
 image="/out/${DISTRO_ID}-${DISTRO_VERSION}-amd64.hybrid.iso"
 if [ ! -f "${image}" ]; then
 	echo "No image at ${image}: run make iso first" >&2
@@ -52,6 +61,11 @@ if [ ! -f "${image}" ]; then
 fi
 dir="/out/install/${firmware}${suffix}-$(date +%Y%m%d-%H%M%S)"
 mkdir -p "${dir}"
+# The upgrade test reads this mark, to type the passphrase when it boots the
+# installed system.
+if [ "${encrypt}" = on ]; then
+	touch "${dir}/encrypted"
+fi
 disk="${dir}/disk.raw"
 truncate -s 40G "${disk}"
 serial="${dir}/serial.log"
@@ -129,6 +143,17 @@ click 1008 677
 sleep 12
 click 334 186
 sleep 10
+# The encryption box starts ticked: the passphrase goes into its two fields,
+# or a click on the box unticks it.
+if [ "${encrypt}" = on ]; then
+	click 553 491
+	type_text "${password}"
+	click 779 491
+	type_text "${password}"
+else
+	click 335 491
+fi
+sleep 4
 snap partitions
 click 1008 677
 sleep 10
@@ -206,16 +231,35 @@ check_installed() {
 	snap "$1-packages"
 }
 
-# Photographs the first seconds of a boot, where GRUB shows its menu.
+# Photographs the first seconds of a boot, where GRUB shows its menu. On an
+# encrypted disk the menu waits for the disk's key, so the photographs last
+# longer.
 boot_screens() {
-	local i
-	for i in $(seq 1 10); do
+	local i count=10
+	if [ "${encrypt}" = on ]; then
+		count=20
+	fi
+	for i in $(seq 1 "${count}"); do
 		sleep 3
 		snap "$1-boot"
 	done
 }
 
+# Unlocks an encrypted disk at GRUB's prompt, which comes before its menu, a
+# given number of seconds after the machine starts; the system then unlocks
+# itself with the key file that the installer put in its initramfs:
+# unlock <name of the boot> <seconds>.
+unlock() {
+	if [ "${encrypt}" = on ]; then
+		sleep "$2"
+		snap "$1-passphrase"
+		type_text "${password}"
+		press ret
+	fi
+}
+
 start disk
+unlock first 40
 boot_screens first
 sleep 300
 snap login
@@ -239,6 +283,7 @@ sleep 240
 snap grub-reinstalled
 type_text "sudo reboot"
 press ret
+unlock second 120
 boot_screens second
 sleep 300
 snap login-again

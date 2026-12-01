@@ -8,6 +8,7 @@ FIRMWARE  ?= bios
 MINUTES   ?= 10
 GROUPS    ?=
 NETWORK   ?= on
+ENCRYPT   ?= on
 KVM       := $(if $(wildcard /dev/kvm),--device /dev/kvm,)
 
 # CPUSET keeps the heavy jobs (builds and virtual machines) on some of the
@@ -66,8 +67,10 @@ test: tester
 # again; screenshots in out/install/. FIRMWARE is bios, uefi or secureboot;
 # GROUPS lists the software groups to choose: essentials, developer,
 # engineering, morocco. NETWORK=off gives the machine no network at all.
+# ENCRYPT=off unticks the installer's encryption box, which is ticked by
+# default; otherwise the test types the passphrase at every boot.
 install-test: tester
-	$(PIN) podman run --rm $(KVM) --env NETWORK="$(NETWORK)" \
+	$(PIN) podman run --rm $(KVM) --env NETWORK="$(NETWORK)" --env ENCRYPT="$(ENCRYPT)" \
 		--volume "$(CURDIR)":/src:ro \
 		--volume "$(CURDIR)/out":/out \
 		$(TESTER) /src/scripts/install-test.sh $(FIRMWARE) $(GROUPS)
