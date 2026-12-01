@@ -4,6 +4,8 @@
 
 Alnilam is a Linux distribution based on Debian 13 "trixie", with the KDE Plasma desktop. It is meant for three audiences at once: newcomers, developers and engineers, and users in Morocco. It is in early development and has no release yet.
 
+The project's website, <https://achrafsoltani.github.io/alnilam/>, shows the system in screenshots, from the boot menu to the installed desktop.
+
 ## About the name
 
 Alnilam is the central star of Orion's Belt. Its name comes from the Arabic *al-niẓām*, "the string of pearls", after the Belt's three stars standing in a row like pearls on a string. A distribution strings many packages into one arrangement, and the three stars echo the project's three audiences. The logo shows the Belt on a gold thread, with Alnilam at its centre. The full story, and how to use the brand, is in [brand/README.md](brand/README.md).
@@ -69,9 +71,13 @@ Debian's mirrors provide every package of an Alnilam system except Alnilam's own
 
 The masters of the logo, the wallpaper and the boot menu background are SVG files in `brand/`, and `make brand` renders their PNG, PDF and outlined SVG exports in the builder container. The wallpaper is drawn by `brand/tools/wallpaper.py` from the catalogue positions of Orion's stars.
 
+## Website
+
+The website is a single page that GitHub Pages publishes from the `docs/` folder of the `main` branch. Its screenshots come from the boot and installation tests described above, and its logo and icon are copies of the brand's exports. It serves its own copy of the Inter typeface, so that a visit to it requests nothing from any other site.
+
 ## Licence
 
-Alnilam's scripts, packages and configuration are free software: you can redistribute and modify them under the terms of the GNU General Public License, version 2 or (at your option) any later version, whose text is in [LICENSE](LICENSE). Its artwork, that is the masters and exports in `brand/` and the images drawn for its packages, is licensed under the Creative Commons Attribution-ShareAlike 4.0 International licence, in [LICENSES/CC-BY-SA-4.0.txt](LICENSES/CC-BY-SA-4.0.txt). Files that come from other projects keep their own licences, which each package's `debian/copyright` lists: Plymouth's example theme is under the GPL, and Debian's Calamares settings are under the ISC licence, apart from a slideshow file under the GPL. None of these licences grants the right to use the Alnilam name or logo in a way that suggests the project's endorsement.
+Alnilam's scripts, packages and configuration are free software: you can redistribute and modify them under the terms of the GNU General Public License, version 2 or (at your option) any later version, whose text is in [LICENSE](LICENSE). Its artwork, that is the masters and exports in `brand/` and the images drawn for its packages, is licensed under the Creative Commons Attribution-ShareAlike 4.0 International licence, in [LICENSES/CC-BY-SA-4.0.txt](LICENSES/CC-BY-SA-4.0.txt). Files that come from other projects keep their own licences, which each package's `debian/copyright` lists: Plymouth's example theme is under the GPL, and Debian's Calamares settings are under the ISC licence, apart from a slideshow file under the GPL. The website in `docs/` follows the same division: its page is under the GPL, and its screenshots are under CC BY-SA 4.0, apart from what they show of other projects' software, which keeps its own licences. The Inter typeface, which the website uses, is under the SIL Open Font License 1.1, whose text is in [docs/fonts/LICENSE.txt](docs/fonts/LICENSE.txt). None of these licences grants the right to use the Alnilam name or logo in a way that suggests the project's endorsement.
 
 ## Relationship with Debian
 
