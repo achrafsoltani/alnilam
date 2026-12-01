@@ -25,6 +25,11 @@ rsvg-convert -w 1640 -b '#0B1B33' alnilam-logo-dark.svg -o exports/alnilam-logo-
 # The wallpaper (drawn by tools/wallpaper.py), as a preview.
 rsvg-convert -w 1920 alnilam-wallpaper.svg -o exports/alnilam-wallpaper.png
 
+# The flag of Morocco, drawn from its dahir (see README.md): a PNG for pages
+# and a PDF for print.
+rsvg-convert -w 900 flag-morocco.svg -o exports/flag-morocco.png
+rsvg-convert -f pdf flag-morocco.svg -o exports/flag-morocco.pdf
+
 # The boot menu background: the live image renders the outlined copy, because
 # its build has no Inter font.
 rsvg-convert -f svg alnilam-boot-splash.svg -o exports/alnilam-boot-splash-outlined.svg

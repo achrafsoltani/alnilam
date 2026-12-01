@@ -28,6 +28,16 @@ The boot menu background is the dark logo on the night sky, at 640 by 480. The l
 
 ![The wallpaper](exports/alnilam-wallpaper.png)
 
+## The flag of Morocco
+
+Alnilam shows the flag of Morocco beside its own marks, never inside them. `flag-morocco.svg` is drawn from the text that defines the flag, Dahir no. 1-05-99 of 23 November 2005 (Bulletin officiel no. 5378 of 15 December 2005, page 834). The text describes a bright red field whose height is two thirds of its length, and an open, palm-green star of five continuous branches, one point upward. The star is set in a circle whose radius is one sixth of the flag's length and whose centre is where the diagonals meet, and each branch is one twentieth as wide as it is long. The drawing reads the last two rules as the flag's drawing on Wikimedia Commons does: the star's outer points touch the circle, and a branch's length is measured from point to point. The dahir gives the colours no values; `#C1272D` and `#006233` are those of the Commons drawing.
+
+- Never put the flag inside the logo, the icon or the wordmark, nor the logo on the flag. Article 6ter of the Paris Convention bars the flags of states as parts of trademarks without the authorisation of the state concerned.
+
+- Show the flag whole and in its proportions: do not recolour, crop, stretch or rotate it, and do not draw over it.
+
+![The flag of Morocco](exports/flag-morocco.png)
+
 ## Colours
 
 | Colour | Hex | Use |
@@ -57,9 +67,11 @@ The masters are the files to edit, in Inkscape, Illustrator, Figma or Affinity:
 
 - `alnilam-wallpaper.svg`: the wallpaper, 1,920 by 1,080, which is drawn by `tools/wallpaper.py` from the catalogue positions: to change it, change the script and run it again (`python3 -I brand/tools/wallpaper.py`);
 
-- `alnilam-boot-splash.svg`: the boot menu background, 640 by 480.
+- `alnilam-boot-splash.svg`: the boot menu background, 640 by 480;
 
-The exports in `exports/` are generated from the masters by `make brand`. Never edit them by hand. They comprise the icon as PNG at 512, 256, 128, 64 and 32 pixels and as PDF; each logo as PNG 1,640 pixels wide, as PDF and as outlined SVG; the dark logo on its night background, for light pages; the wallpaper as a PNG preview; and the boot menu background as PNG and as outlined SVG, which is the copy the live image uses.
+- `flag-morocco.svg`: the flag of Morocco, 900 by 600, drawn from its dahir.
+
+The exports in `exports/` are generated from the masters by `make brand`. Never edit them by hand. They comprise the icon as PNG at 512, 256, 128, 64 and 32 pixels and as PDF; each logo as PNG 1,640 pixels wide, as PDF and as outlined SVG; the dark logo on its night background, for light pages; the wallpaper as a PNG preview; the boot menu background as PNG and as outlined SVG, which is the copy the live image uses; and the flag as PNG 900 pixels wide and as PDF.
 
 The packages that put the brand into the system, in `packages/alnilam-base`, render their own PNG files from the icon, the wallpaper and the outlined dark logo when they are built.
 
@@ -75,7 +87,7 @@ The packages that put the brand into the system, in `packages/alnilam-base`, ren
 
 ## Licence
 
-The brand's masters and exports are licensed under the Creative Commons Attribution-ShareAlike 4.0 International licence, whose text is in [LICENSES/CC-BY-SA-4.0.txt](../LICENSES/CC-BY-SA-4.0.txt), and its tools under the GNU General Public License, version 2 or later. The licences cover the files only and grant no trademark rights: do not use the Alnilam name or logo in a way that suggests that the project endorses something.
+The brand's masters and exports are licensed under the Creative Commons Attribution-ShareAlike 4.0 International licence, whose text is in [LICENSES/CC-BY-SA-4.0.txt](../LICENSES/CC-BY-SA-4.0.txt), and its tools under the GNU General Public License, version 2 or later. The flag of Morocco is a state's emblem, not the project's: the project claims no rights in its drawing of it, `flag-morocco.svg` and its exports, which it dedicates to the public domain under CC0 1.0, whose text is in [LICENSES/CC0-1.0.txt](../LICENSES/CC0-1.0.txt). The licences cover the files only and grant no trademark rights: do not use the Alnilam name or logo in a way that suggests that the project endorses something.
 
 ## Sources
 

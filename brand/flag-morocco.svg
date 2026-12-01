@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600">
+  <title>Flag of Morocco</title>
+  <desc>Drawn from Dahir no. 1-05-99 of 23 November 2005 (Bulletin officiel no. 5378, 15 December 2005, p. 834): a red field whose height is two thirds of its length; an open green star of five continuous branches, one point upward, set in a circle whose radius is one sixth of the length and whose centre is where the diagonals meet; each branch one twentieth as wide as it is long. Here the star's outer points touch that circle, so that a branch measures 285.317 from point to point and 14.266 across, and the centre lines meet 126.917 from the centre. The dahir names the colours, bright red and palm green, without values; #C1272D and #006233 are those of the flag's drawing on Wikimedia Commons.</desc>
+  <rect width="900" height="600" fill="#C1272D"/>
+  <path d="M 450 173.083 L 524.6 402.678 L 329.294 260.78 L 570.706 260.78 L 375.4 402.678 Z" fill="none" stroke="#006233" stroke-width="14.266" stroke-linejoin="miter" stroke-miterlimit="4"/>
+</svg>
