@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alnilam screenshot tour</title>
-<meta name="description" content="Alnilam is a Linux distribution based on Debian 13, with the KDE Plasma desktop. Thirteen screens show it from the boot menu to the installed desktop.">
+<meta name="description" content="Alnilam is a versatile Moroccan Linux system, built on Debian 13 with the KDE Plasma desktop and secured by default. Fourteen screens show it from the boot menu to the installed desktop.">
 <meta name="theme-color" content="#0B1B33">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Alnilam screenshot tour">
-<meta property="og:description" content="Alnilam, a Linux distribution based on Debian 13 with KDE Plasma, from the boot menu to the installed desktop.">
+<meta property="og:description" content="Alnilam, a versatile Moroccan Linux system built on Debian 13 with KDE Plasma and secured by default, from the boot menu to the installed desktop.">
 <meta property="og:url" content="https://achrafsoltani.github.io/alnilam/">
 <meta property="og:image" content="https://achrafsoltani.github.io/alnilam/screens/live-welcome.png">
 <meta property="og:image:width" content="1280">
@@ -27,7 +27,9 @@ body{margin:0;background:radial-gradient(1200px 700px at 70% -10%,var(--deep),va
 .wrap{max-width:1240px;margin:0 auto}
 .band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 header.band{padding-bottom:20px}
-.logo{display:block;width:clamp(150px,18vw,205px);height:auto;margin:0 0 18px -6px}
+.marks{display:flex;align-items:center;gap:clamp(18px,2.4vw,28px);margin:0 0 18px -6px}
+.logo{display:block;width:clamp(150px,18vw,205px);height:auto}
+.flag{display:block;width:clamp(42px,4.2vw,57px);height:auto;box-shadow:0 2px 8px rgba(0,0,0,.35)}
 h1{font-weight:600;font-size:clamp(32px,4.6vw,52px);line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0 0 14px;max-width:20ch}
 .lead{color:var(--soft);font-size:17px;max-width:62ch;margin:0}
 .lead+.lead{margin-top:10px}
@@ -72,10 +74,10 @@ footer p+p{margin-top:10px}
 <body>
 <header class="band">
 <div class="wrap">
-<img class="logo" src="logo.svg" alt="Alnilam" width="820" height="320">
+<div class="marks"><img class="logo" src="logo.svg" alt="Alnilam" width="820" height="320"><img class="flag" src="flag.svg" alt="Flag of Morocco" width="900" height="600"></div>
 <h1>Alnilam 0.1, from the boot menu to the desktop</h1>
-<p class="lead">Alnilam is a Linux distribution based on Debian 13 “trixie”, with the KDE Plasma desktop, for newcomers, developers and engineers, and users in Morocco. It is in early development and has no release yet; its source is <a href="https://github.com/achrafsoltani/alnilam">on GitHub</a>.</p>
-<p class="lead">These thirteen screens come from the project's automated tests of 1 December 2026, which drive the system in a QEMU virtual machine. Select a screen to see it at full size, then use the arrow keys to move through them.</p>
+<p class="lead">Alnilam is a versatile Moroccan Linux system, built on Debian 13 “trixie” with the KDE Plasma desktop and secured by default, for students, teachers, scientists and engineers, and for everyday work, study and media; for people moving from Windows. It is in early development and has no release yet; its source is <a href="https://github.com/achrafsoltani/alnilam">on GitHub</a>.</p>
+<p class="lead">These fourteen screens come from the project's automated tests of 1 and 2 December 2026, which drive the system in a QEMU virtual machine. Select a screen to see it at full size, then use the arrow keys to move through them.</p>
 </div>
 </header>
 <nav class="stages" aria-label="Stages"><div class="wrap">
@@ -89,8 +91,8 @@ footer p+p{margin-top:10px}
 <div class="grid">
 <figure><button class="shot" type="button"><img src="screens/boot-menu.png" width="800" height="600" alt="The medium's boot menu, on a night-blue background with Alnilam's logo, counting down from ten seconds"></button>
 <figcaption><b>Boot menu.</b> <span>The medium's menu, on Alnilam's background, starts the live system by itself after ten seconds; seven are left here.</span></figcaption></figure>
-<figure><button class="shot" type="button"><img src="screens/boot-splash.png" width="1280" height="800" alt="The boot splash: Alnilam's logo above a gold progress line"></button>
-<figcaption><b>Boot splash.</b> <span>While the system starts, the gold thread beneath the logo fills from left to right as the progress bar.</span></figcaption></figure>
+<figure><button class="shot" type="button"><img src="screens/boot-splash.png" width="1280" height="800" alt="The boot splash: Alnilam's logo, the flag of Morocco under it, and a gold progress line"></button>
+<figcaption><b>Boot splash.</b> <span>While the system starts, under Alnilam's logo and the flag of Morocco, the gold thread fills from left to right as the progress bar.</span></figcaption></figure>
 </div>
 </section>
 
@@ -115,11 +117,13 @@ footer p+p{margin-top:10px}
 <div class="grid">
 <figure><button class="shot" type="button"><img src="screens/installer-welcome.png" width="1280" height="800" loading="lazy" alt="The installer's welcome page: Welcome to the Calamares installer for Alnilam 0.1"></button>
 <figcaption><b>Welcome.</b> <span>Nine steps, from Welcome to Finish, with the language chosen on this first page.</span></figcaption></figure>
+<figure><button class="shot" type="button"><img src="screens/installer-partitions.png" width="1280" height="800" loading="lazy" alt="The Partitions step with Encrypt system ticked and a passphrase typed twice, a green mark confirming that they match"></button>
+<figcaption><b>Encrypted by default.</b> <span>The encryption box starts ticked, so the disk is encrypted unless the user unticks it; GRUB then asks for the passphrase at every boot.</span></figcaption></figure>
 <figure><button class="shot" type="button"><img src="screens/installer-software.png" width="1280" height="800" loading="lazy" alt="The Software step listing the optional groups"></button>
 <figcaption><b>Software groups.</b> <span>Four optional groups: essentials for newcomers, a developer workstation, engineering and science, and Moroccan language support. Several can be chosen at once.</span></figcaption></figure>
 <figure><button class="shot" type="button"><img src="screens/installer-progress.png" width="1280" height="800" loading="lazy" alt="The installation in progress at 14 per cent, with a slide welcoming the user to Alnilam"></button>
 <figcaption><b>Installation.</b> <span>A slide welcomes the user while the live system is copied to the disk.</span></figcaption></figure>
-<figure><button class="shot" type="button"><img src="screens/installer-done.png" width="1280" height="800" loading="lazy" alt="The last page: All done. Alnilam 0.1 has been installed on your computer"></button>
+<figure class="wide"><button class="shot" type="button"><img src="screens/installer-done.png" width="1280" height="800" loading="lazy" alt="The last page: All done. Alnilam 0.1 has been installed on your computer"></button>
 <figcaption><b>Finished.</b> <span>Alnilam 0.1 is installed, and the computer restarts into it.</span></figcaption></figure>
 </div>
 </section>
@@ -129,18 +133,18 @@ footer p+p{margin-top:10px}
 <p>The first start of the system that the installer wrote to the disk.</p>
 <div class="grid">
 <figure><button class="shot" type="button"><img src="screens/installed-grub.png" width="800" height="600" loading="lazy" alt="GRUB's menu listing Alnilam GNU/Linux, over the star chart"></button>
-<figcaption><b>Installed boot menu.</b> <span>GRUB names Alnilam and starts it after five seconds.</span></figcaption></figure>
+<figcaption><b>Installed boot menu.</b> <span>Once the passphrase has unlocked the disk, GRUB names Alnilam and starts it after five seconds; three are left here.</span></figcaption></figure>
 <figure><button class="shot" type="button"><img src="screens/login.png" width="1280" height="800" loading="lazy" alt="The login screen at rest, showing the time, the date and Alnilam's logo"></button>
 <figcaption><b>Login screen.</b> <span>At rest it shows the wallpaper, the clock and Alnilam's logo.</span></figcaption></figure>
-<figure class="wide"><button class="shot" type="button"><img src="screens/first-login.png" width="1280" height="800" loading="lazy" alt="The Welcome Center at first login, introducing Alnilam with its icon"></button>
-<figcaption><b>First login.</b> <span>The Welcome Center's first page introduces Alnilam, its users and the origin of its name.</span></figcaption></figure>
+<figure class="wide"><button class="shot" type="button"><img src="screens/first-login.png" width="1280" height="800" loading="lazy" alt="The Welcome Center at first login, introducing Alnilam, with its icon beside the flag of Morocco"></button>
+<figcaption><b>First login.</b> <span>The Welcome Center's first page introduces Alnilam and shows its icon beside the flag of Morocco.</span></figcaption></figure>
 </div>
 </section>
 </main>
 
 <footer class="band">
 <div class="wrap">
-<p>The screens measure 1,280 by 800 pixels, and 800 by 600 for the two GRUB menus. The installation test under Secure Boot took the first boot menu, the live session's Welcome Center, the installer and the installed system; the boot tests on BIOS took the splash, the About page, the text console and the wallpaper. The project's <a href="https://github.com/achrafsoltani/alnilam#readme">README</a> describes both tests.</p>
+<p>The screens measure 1,280 by 800 pixels, and 800 by 600 for the two GRUB menus. The installation test under Secure Boot took the first boot menu, the live session's Welcome Center, the installer and the installed system; the boot test on BIOS took the splash, the About page, the text console and the wallpaper. The project's <a href="https://github.com/achrafsoltani/alnilam#readme">README</a> describes both tests.</p>
 <p>Alnilam is an independent project, neither affiliated with nor endorsed by the Debian project. Its code is free software under the GNU General Public License, version 2 or later, and its artwork is under the Creative Commons Attribution-ShareAlike 4.0 licence.</p>
 </div>
 </footer>
