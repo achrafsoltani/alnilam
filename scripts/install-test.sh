@@ -121,7 +121,14 @@ start live
 # The boot menu starts the live system by itself after ten seconds.
 sleep 8
 snap live-menu
-sleep 434
+sleep 404
+# A session starts with the pointer in the middle of the screen, where the
+# Welcome Center's button or picture shows a tooltip over the page: the
+# pointer moves to the empty desktop on the right half a minute before each
+# photograph, since the emulated Welcome Center took between 3 and 15 seconds
+# to take the tooltip away.
+point 1220 400
+sleep 30
 snap live-desktop
 
 # The watcher, then the installer, from the same terminal.
@@ -265,7 +272,9 @@ sleep 300
 snap login
 type_text "${password}"
 press ret
-sleep 180
+sleep 150
+point 1220 400
+sleep 30
 snap desktop
 terminal
 check_installed first

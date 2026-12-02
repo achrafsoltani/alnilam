@@ -114,14 +114,20 @@ type_text() {
 	done
 }
 
-# Moves the pointer of the USB tablet to a point of the screen, then clicks
-# there: click <x> <y> [<width> <height>]. The tablet reports positions from
-# 0 to 32767 across the screen, whose size defaults to 1280 by 800, the live
+# Moves the pointer of the USB tablet to a point of the screen:
+# point <x> <y> [<width> <height>]. The tablet reports positions from 0 to
+# 32767 across the screen, whose size defaults to 1280 by 800, the live
 # desktop's.
-click() {
+point() {
 	local x="$1" y="$2" width="${3:-1280}" height="${4:-800}"
 	local ax=$((x * 32767 / (width - 1))) ay=$((y * 32767 / (height - 1)))
 	qmp "{\"execute\": \"input-send-event\", \"arguments\": {\"events\": [{\"type\": \"abs\", \"data\": {\"axis\": \"x\", \"value\": ${ax}}}, {\"type\": \"abs\", \"data\": {\"axis\": \"y\", \"value\": ${ay}}}]}}"
+}
+
+# Moves the pointer to a point of the screen, then clicks there:
+# click <x> <y> [<width> <height>].
+click() {
+	point "$@"
 	sleep 0.3
 	qmp '{"execute": "input-send-event", "arguments": {"events": [{"type": "btn", "data": {"down": true, "button": "left"}}]}}'
 	sleep 0.1
