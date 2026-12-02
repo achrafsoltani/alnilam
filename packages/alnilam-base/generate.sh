@@ -81,17 +81,33 @@ EOF
 # before its own text about Plasma and KDE, and the logo in place of KDE's
 # mascot. Without a URL, the image keeps KDE's link until Alnilam has a
 # website. The names stay in Latin script in the Arabic text, as in the
-# installer's own Arabic strings.
+# installer's own Arabic strings, and the French text has a non-breaking space
+# before its semicolon.
+#
+# The picture is Alnilam's icon with, beside it, the flag of Morocco, a quarter
+# of the icon's height apart, as the brand asks of the logo. The flag cannot
+# go into the sentence: Qt 6.8 draws its emoji as two boxed letters, M and A.
+# librsvg reads only images in the folder of the picture that names them, so
+# the picture is put together in a folder of its own.
+mkdir -p build/intro
+cp artwork/alnilam-icon.svg artwork/flag-morocco.svg build/intro/
+cat > build/intro/intro.svg <<'EOF'
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="512" viewBox="0 0 1000 512">
+  <image x="0" y="0" width="512" height="512" xlink:href="alnilam-icon.svg"/>
+  <image x="640" y="136" width="360" height="240" xlink:href="flag-morocco.svg"/>
+</svg>
+EOF
+rsvg-convert -w 1000 build/intro/intro.svg -o "${welcome}/${DISTRO_ID}-intro.png"
 cat > "${welcome}/intro-customization.desktop" <<EOF
 [Desktop Entry]
 Type=Application
-Name=Welcome to ${DISTRO_NAME}, a system built on Debian for people new to Linux, for developers and engineers, and for users in Morocco.
-Name[fr]=Bienvenue dans ${DISTRO_NAME}, un système fondé sur Debian pour qui découvre Linux, pour les développeurs et les ingénieurs, et pour les utilisateurs au Maroc.
-Name[ar]=مرحبًا بك في ${DISTRO_NAME}، نظام مبني على Debian للمبتدئين في Linux، وللمطوّرين والمهندسين، وللمستخدمين في المغرب.
-Icon=${DISTRO_ID}-logo
-Comment=${DISTRO_NAME} is the name of the central star of Orion's Belt.
-Comment[fr]=${DISTRO_NAME} est le nom de l'étoile centrale de la ceinture d'Orion.
-Comment[ar]=${DISTRO_NAME} هو اسم النجم الأوسط في حزام الجبّار.
+Name=Welcome to ${DISTRO_NAME}, a versatile Moroccan Linux system, built on Debian and secured by default, for students, teachers, scientists and engineers, and for everyday work, study and media; for people moving from Windows.
+Name[fr]=Bienvenue dans ${DISTRO_NAME}, un système Linux marocain polyvalent, fondé sur Debian et sécurisé par défaut, pour les élèves et les étudiants, les enseignants, les scientifiques et les ingénieurs, et pour le travail, les études et les médias au quotidien ; pour qui vient de Windows.
+Name[ar]=مرحبًا بك في ${DISTRO_NAME}، نظام Linux مغربي متعدد الاستعمالات، مبني على Debian ومؤمَّن افتراضيًا، للتلاميذ والطلبة والأساتذة والعلماء والمهندسين، وللعمل والدراسة والوسائط في الحياة اليومية، ولكل من يأتي من Windows.
+Icon=file:///usr/share/plasma/plasma-welcome/${DISTRO_ID}-intro.png
+Comment=${DISTRO_NAME} is the name of the central star of Orion's Belt, shown here beside the flag of Morocco.
+Comment[fr]=${DISTRO_NAME} est le nom de l'étoile centrale de la ceinture d'Orion, présentée ici à côté du drapeau du Maroc.
+Comment[ar]=${DISTRO_NAME} هو اسم النجم الأوسط في حزام الجبّار، ويظهر هنا بجانب علم المغرب.
 EOF
 
 # Kernel settings beyond Debian's own, which systemd-sysctl applies at every
@@ -166,6 +182,33 @@ grep -q 'viewBox="240 0 1440 1080"' build/wallpaper-4x3.svg
 rsvg-convert -w 1600 -h 1200 build/wallpaper-4x3.svg -o "${theme}/grub/grub-4x3.png"
 ln -s ../../plymouth/themes/alnilam "${theme}/plymouth"
 
+# --- alnilam-artwork: the wallpaper in Morocco's colours ---------------------
+
+# An optional wallpaper, which Plasma lists with the others in System Settings:
+# the same chart in the colours of Morocco's flag, with the flag's star at the
+# Belt's centre (brand/tools/wallpaper.py). The theme pack's wallpaper stays
+# the default.
+morocco="${art}/usr/share/wallpapers/${DISTRO_NAME}Morocco"
+mkdir -p "${morocco}/contents/images"
+cp artwork/alnilam-wallpaper-morocco.svg "${morocco}/contents/images/1920x1080.svg"
+rsvg-convert -w 400 -h 225 artwork/alnilam-wallpaper-morocco.svg -o "${morocco}/contents/screenshot.png"
+cat > "${morocco}/metadata.json" <<EOF
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "${DISTRO_NAME} project"
+            }
+        ],
+        "Id": "${DISTRO_NAME}Morocco",
+        "License": "CC-BY-SA-4.0",
+        "Name": "${DISTRO_NAME}, Morocco",
+        "Name[ar]": "${DISTRO_NAME}، المغرب",
+        "Name[fr]": "${DISTRO_NAME}, Maroc"
+    }
+}
+EOF
+
 # --- alnilam-artwork: the login screen --------------------------------------
 
 # Debian's login theme, debian-breeze from sddm-theme-debian-breeze, takes its
@@ -208,6 +251,7 @@ EOF
 
 cp plymouth/alnilam.plymouth plymouth/alnilam.script "${splash}/"
 rsvg-convert -w 480 artwork/alnilam-logo-dark-outlined.svg -o "${splash}/logo.png"
+rsvg-convert -w 96 artwork/flag-morocco.svg -o "${splash}/flag.png"
 for image in box lock entry bullet progress_box progress_bar; do
 	rsvg-convert "plymouth/${image}.svg" -o "${splash}/${image}.png"
 done

@@ -4,8 +4,8 @@
 # 24.004.60, GPL-2+): see debian/copyright. The changes: the colours and
 # images, a slower and shallower breath for the logo, which stays in place
 # while the dialog is shown, a progress bar that grows from the left, the
-# dialog's prompt (which names the disk to unlock) shown above it, and
-# messages centred near the bottom.
+# dialog's prompt (which names the disk to unlock) shown above it, messages
+# centred near the bottom, and the flag of Morocco under the logo.
 
 # Night sky: Deep night (#17345F) at the top, Night (#0B1B33) at the bottom.
 Window.SetBackgroundTopColor(0.090, 0.204, 0.373);
@@ -25,6 +25,16 @@ logo.sprite = Sprite(logo.image);
 logo.sprite.SetX(Window.GetX() + Window.GetWidth() / 2 - logo.image.GetWidth() / 2);
 logo.sprite.SetY(Window.GetY() + Window.GetHeight() * 0.4 - logo.image.GetHeight() / 2);
 logo.opacity_angle = 0;
+
+# The flag of Morocco, a tenth of the logo's width, between the logo and the
+# progress bar. It never breathes with the logo, and it gives way to the
+# password dialog, whose prompt would otherwise cover it.
+flag.original = Image("flag.png");
+flag.width = logo.image.GetWidth() / 10;
+flag.image = flag.original.Scale(flag.width, flag.original.GetHeight() * flag.width / flag.original.GetWidth());
+flag.sprite = Sprite(flag.image);
+flag.sprite.SetX(Window.GetX() + Window.GetWidth() / 2 - flag.image.GetWidth() / 2);
+flag.sprite.SetY(Window.GetY() + Window.GetHeight() * 0.56 - flag.image.GetHeight() / 2);
 
 fun refresh_callback ()
   {
@@ -104,6 +114,7 @@ fun display_normal_callback ()
     if (global.dialog)
       dialog_opacity (0);
     progress_opacity (1);
+    flag.sprite.SetOpacity (1);
   }
 
 fun display_password_callback (prompt, bullets)
@@ -114,6 +125,7 @@ fun display_password_callback (prompt, bullets)
     else
       dialog_opacity(1);
     progress_opacity (0);
+    flag.sprite.SetOpacity (0);
 
     # The prompt names the disk to unlock: show it centred above the box.
     dialog.prompt.image = Image.Text(prompt, 0.961, 0.973, 1);

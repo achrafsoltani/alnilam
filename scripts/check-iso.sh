@@ -164,6 +164,22 @@ has_line etc/skel/.config/kcm-about-distrorc "LogoPath=${DISTRO_ID}-logo"
 links_to etc/alternatives/desktop-theme "/usr/share/desktop-base/${DISTRO_ID}-theme"
 has_line usr/share/plymouth/plymouthd.defaults "Theme=${DISTRO_ID}"
 
+# Morocco's flag: on the boot splash, under the logo, and in the second
+# wallpaper, the chart in the flag's colours with the flag's star at its centre.
+has_line "usr/share/plymouth/themes/${DISTRO_ID}/${DISTRO_ID}.script" 'flag.original = Image("flag.png");'
+if [ "$(system_file "usr/share/plymouth/themes/${DISTRO_ID}/flag.png" | file -b - | cut -d, -f1-2)" = "PNG image data, 96 x 64" ]; then
+	pass "the boot splash has the flag, 96 by 64"
+else
+	fail "the boot splash lacks the flag, or it is not 96 by 64"
+fi
+morocco="usr/share/wallpapers/${DISTRO_NAME}Morocco"
+has_line "${morocco}/metadata.json" "        \"Id\": \"${DISTRO_NAME}Morocco\","
+if system_file "${morocco}/contents/images/1920x1080.svg" | grep -Fq 'stroke="#006233"'; then
+	pass "the second wallpaper has the flag's star"
+else
+	fail "the second wallpaper lacks the flag's star"
+fi
+
 # The text console's greetings, which the 9020 chroot hook writes. agetty
 # replaces \S in /etc/issue with os-release's PRETTY_NAME; /etc/issue.net
 # names the system; /etc/motd is Debian's notice with the system's name, and
@@ -278,7 +294,13 @@ fi
 for scheme in http https; do
 	has_line etc/xdg/mimeapps.list "x-scheme-handler/${scheme}=firefox-esr.desktop"
 done
-has_line usr/share/plasma/plasma-welcome/intro-customization.desktop "Icon=${DISTRO_ID}-logo"
+# The introduction's picture: Alnilam's icon beside the flag of Morocco.
+has_line usr/share/plasma/plasma-welcome/intro-customization.desktop "Icon=file:///usr/share/plasma/plasma-welcome/${DISTRO_ID}-intro.png"
+if [ "$(system_file "usr/share/plasma/plasma-welcome/${DISTRO_ID}-intro.png" | file -b - | cut -d, -f1-2)" = "PNG image data, 1000 x 512" ]; then
+	pass "the Welcome Center's picture is in place, 1000 by 512"
+else
+	fail "the Welcome Center's picture is missing, or it is not 1000 by 512"
+fi
 has_line etc/xdg/plasma-welcomerc "LiveEnvironment=true"
 has_line etc/xdg/plasma-welcomerc "LiveInstaller=calamares-install-${DISTRO_ID}"
 automatic="$(system_file var/lib/apt/extended_states | awk 'BEGIN { RS = "" }

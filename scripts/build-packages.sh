@@ -69,7 +69,7 @@ build_copied() {
 }
 
 copy_source alnilam-base alnilam-icon.svg alnilam-wallpaper.svg \
-	exports/alnilam-logo-dark-outlined.svg
+	alnilam-wallpaper-morocco.svg flag-morocco.svg exports/alnilam-logo-dark-outlined.svg
 build_copied alnilam-base
 copy_source calamares-settings-alnilam alnilam-icon.svg alnilam-wallpaper.svg \
 	exports/alnilam-logo-light-outlined.svg

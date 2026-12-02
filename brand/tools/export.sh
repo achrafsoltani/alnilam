@@ -22,8 +22,9 @@ done
 # The dark logo on its night background, for pages that are themselves light.
 rsvg-convert -w 1640 -b '#0B1B33' alnilam-logo-dark.svg -o exports/alnilam-logo-dark-on-night.png
 
-# The wallpaper (drawn by tools/wallpaper.py), as a preview.
+# The two wallpapers (drawn by tools/wallpaper.py), as previews.
 rsvg-convert -w 1920 alnilam-wallpaper.svg -o exports/alnilam-wallpaper.png
+rsvg-convert -w 1920 alnilam-wallpaper-morocco.svg -o exports/alnilam-wallpaper-morocco.png
 
 # The flag of Morocco, drawn from its dahir (see README.md): a PNG for pages
 # and a PDF for print.

@@ -17,6 +17,13 @@ Files: artwork/*
 Copyright: 2026 Alnilam project
 License: CC-BY-SA-4.0
 
+Files: artwork/flag-morocco.svg
+Copyright: no
+Comment: The flag of Morocco, a state's emblem, drawn by the Alnilam project
+ from Dahir no. 1-05-99 of 23 November 2005. The project claims no rights in
+ its drawing and dedicates it to the public domain.
+License: CC0-1.0
+
 Files: plymouth/alnilam.script
 Copyright: 2006-2008 Red Hat, Inc.
            2007-2008 Ray Strode <halfline@gmail.com>
@@ -53,6 +60,14 @@ License: GPL-2+
  .
  On Debian systems, the complete text of the GNU General Public License
  version 2 can be found in /usr/share/common-licenses/GPL-2.
+
+License: CC0-1.0
+ To the extent possible under law, the person who associated CC0 with this
+ work has waived all copyright and related or neighboring rights to this
+ work.
+ .
+ On Debian systems, the complete text of the Creative Commons CC0 1.0
+ Universal licence can be found in /usr/share/common-licenses/CC0-1.0.
 
 License: CC-BY-SA-4.0
  This work is licensed under the Creative Commons Attribution-ShareAlike 4.0

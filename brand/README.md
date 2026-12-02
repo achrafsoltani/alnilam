@@ -8,7 +8,7 @@ This sheet records where the name comes from, what the mark shows, and how to us
 
 Alnilam is the central star of Orion's Belt, ε Orionis. It is a blue supergiant about 1,250 light-years away, some 270,000 times as luminous as the Sun. Its name comes from the Arabic *al-niẓām*, "the arrangement" or "the string of pearls". That name first belonged to the whole Belt, whose three stars, Alnitak, Alnilam and Mintaka, stand in a row like pearls on a string. The International Astronomical Union's Working Group on Star Names approved "Alnilam" as the star's name in 2016.
 
-The name fits the project in three ways. A distribution strings many packages together into one arrangement. The Belt's three stars echo the project's three audiences: newcomers, developers and engineers, and users in Morocco. And the name honours the Arabic astronomy behind so many of the star names in use today.
+The name fits the project in two ways. A distribution strings many packages together into one arrangement, as the Belt strings its three stars. And the name honours the Arabic astronomy behind so many of the star names in use today, which suits a Moroccan system.
 
 > **Note:** In modern Arabic, نظام (*niẓām*) means "system" or "order", which suits an operating system, but it also means "regime". In Arabic script, write the name as a transliteration of "Alnilam" rather than as النظام.
 
@@ -23,6 +23,8 @@ The angle of the thread is the sky's own. On a chart of the sky drawn north up a
 ## The wallpaper and the boot menu
 
 The wallpaper shows the whole constellation of Orion as such a chart does: north up, east to the left, every star at its catalogue position, projected onto the plane of the sky that touches it at Alnilam. The Belt is strung on the gold thread, and Alnilam is drawn as in the logo, with its points at 4.5 times its disc's radius instead of 6.5, so that it does not dwarf its two companions at the wallpaper's scale. Betelgeuse, a red supergiant, is the only warm star. The other stars' positions and magnitudes come from Wikipedia's list of stars in Orion; the Belt's magnitudes are the logo's.
+
+A second wallpaper, which the system offers beside the first, charts the same stars in the colours of Morocco's flag: a red sky, a green thread, and at the Belt's centre, in Alnilam's place, the flag's star, drawn with the flag's proportions on a pale halo against which its green shows. Its points reach 30 pixels from the centre, so that it stays clear of its two companions' glows.
 
 The boot menu background is the dark logo on the night sky, at 640 by 480. The live image's boot loaders render it at 640 by 480 for BIOS and 800 by 600 for UEFI, and draw their menus over its lower part, so the logo stays in the top third.
 
@@ -65,13 +67,13 @@ The masters are the files to edit, in Inkscape, Illustrator, Figma or Affinity:
 
 - `alnilam-logo-dark.svg`: the mark and wordmark, for dark backgrounds;
 
-- `alnilam-wallpaper.svg`: the wallpaper, 1,920 by 1,080, which is drawn by `tools/wallpaper.py` from the catalogue positions: to change it, change the script and run it again (`python3 -I brand/tools/wallpaper.py`);
+- `alnilam-wallpaper.svg` and `alnilam-wallpaper-morocco.svg`: the two wallpapers, 1,920 by 1,080, which `tools/wallpaper.py` draws from the catalogue positions: to change them, change the script and run it again (`python3 -I brand/tools/wallpaper.py`);
 
 - `alnilam-boot-splash.svg`: the boot menu background, 640 by 480;
 
 - `flag-morocco.svg`: the flag of Morocco, 900 by 600, drawn from its dahir.
 
-The exports in `exports/` are generated from the masters by `make brand`. Never edit them by hand. They comprise the icon as PNG at 512, 256, 128, 64 and 32 pixels and as PDF; each logo as PNG 1,640 pixels wide, as PDF and as outlined SVG; the dark logo on its night background, for light pages; the wallpaper as a PNG preview; the boot menu background as PNG and as outlined SVG, which is the copy the live image uses; and the flag as PNG 900 pixels wide and as PDF.
+The exports in `exports/` are generated from the masters by `make brand`. Never edit them by hand. They comprise the icon as PNG at 512, 256, 128, 64 and 32 pixels and as PDF; each logo as PNG 1,640 pixels wide, as PDF and as outlined SVG; the dark logo on its night background, for light pages; the two wallpapers as PNG previews; the boot menu background as PNG and as outlined SVG, which is the copy the live image uses; and the flag as PNG 900 pixels wide and as PDF.
 
 The packages that put the brand into the system, in `packages/alnilam-base`, render their own PNG files from the icon, the wallpaper and the outlined dark logo when they are built.
 

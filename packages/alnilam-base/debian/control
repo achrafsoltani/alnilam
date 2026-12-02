@@ -15,11 +15,12 @@ Description: identity of the Alnilam system
  through a diversion that keeps Debian's copy aside, and makes Alnilam the
  dpkg vendor, with Debian as its parent. It also installs Alnilam's logo as
  an icon, and points KDE's About this System page at it, introduces Alnilam
- on the first page of KDE's Welcome Center, and makes Firefox ESR the
- default web browser. It also tightens some of the kernel's settings
- beyond Debian's own: a program may inspect only its own descendants,
- kernel addresses stay hidden, no other kernel may be started from the
- running one, and ICMP redirects are neither followed nor sent.
+ on the first page of KDE's Welcome Center, with its icon beside the flag of
+ Morocco, and makes Firefox ESR the default web browser. It also tightens
+ some of the kernel's settings beyond Debian's own: a program may inspect
+ only its own descendants, kernel addresses stay hidden, no other kernel
+ may be started from the running one, and ICMP redirects are neither
+ followed nor sent.
 
 Package: alnilam-artwork
 Architecture: all
@@ -31,7 +32,9 @@ Description: artwork of the Alnilam system
  screen, login and GRUB backgrounds, which takes over from Debian's through
  the desktop-theme alternative; a login screen theme, Debian's own with
  Alnilam's logo, which takes over through the sddm-debian-theme alternative;
- a Plymouth boot splash, made the default through a diversion of Plymouth's
- defaults file; and a global theme for KDE Plasma, Debian's own with
- Alnilam's logo on the button of the application launchers, made the
- default through a diversion of desktop-base's KDE settings.
+ a Plymouth boot splash, with the flag of Morocco under the logo, made the
+ default through a diversion of Plymouth's defaults file; a second
+ wallpaper, the same star chart in the colours of Morocco's flag; and a
+ global theme for KDE Plasma, Debian's own with Alnilam's logo on the
+ button of the application launchers, made the default through a diversion
+ of desktop-base's KDE settings.
