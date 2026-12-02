@@ -26,7 +26,7 @@ grep -q 'viewBox="60 0 1800 1080"' build/slide1.svg
 rsvg-convert -w 800 -h 480 build/slide1.svg -o "${out}/slide1.png"
 
 # The cards of the software page.
-for card in none essentials developer engineering morocco; do
+for card in none science engineering developer gaming morocco; do
 	rsvg-convert -w 600 -h 400 "artwork/card-${card}.svg" -o "${out}/card-${card}.png"
 done
 

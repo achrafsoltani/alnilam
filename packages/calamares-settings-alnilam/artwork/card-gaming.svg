@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400">
+  <title>Software page: gaming (a game controller)</title>
+  <defs><linearGradient id="night" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17345F"/><stop offset="1" stop-color="#0B1B33"/></linearGradient></defs>
+  <rect width="600" height="400" fill="url(#night)"/>
+  <path d="M222 142 H378 C428 142 456 180 468 230 C478 274 456 298 430 290 C410 284 398 262 380 254 H220 C202 262 190 284 170 290 C144 298 122 274 132 230 C144 180 172 142 222 142 Z" fill="none" stroke="#F5F8FF" stroke-width="8" stroke-linejoin="round"/>
+  <g stroke="#E8B547" stroke-width="12" stroke-linecap="round">
+    <line x1="196" y1="198" x2="240" y2="198"/>
+    <line x1="218" y1="176" x2="218" y2="220"/>
+  </g>
+  <circle cx="370" cy="186" r="10" fill="#E8B547"/>
+  <circle cx="396" cy="212" r="10" fill="#E8B547"/>
+</svg>

@@ -65,8 +65,8 @@ test: tester
 # Installs the image on an empty virtual disk with Calamares, boots the
 # installed system and checks it, reinstalls GRUB as its upgrades do and boots
 # again; screenshots in out/install/. FIRMWARE is bios, uefi or secureboot;
-# GROUPS lists the software groups to choose: essentials, developer,
-# engineering, morocco. NETWORK=off gives the machine no network at all.
+# GROUPS lists the software groups to choose: science, engineering,
+# developer, gaming, morocco. NETWORK=off gives the machine no network at all.
 # ENCRYPT=off unticks the installer's encryption box, which is ticked by
 # default; otherwise the test types the passphrase at every boot.
 install-test: tester

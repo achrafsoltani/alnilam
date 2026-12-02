@@ -4,13 +4,13 @@
 # GRUB does and boots once more. Every step is photographed into
 # /out/install/<firmware>-<date>/. Runs inside the tester container, where /src
 # is the repository and /out holds the image. Arguments: the firmware (bios,
-# uefi or secureboot), and the software groups to choose, among essentials,
-# developer, engineering and morocco (none by default). With NETWORK=off in
-# the environment, the machine has no network at all, and the screenshots go
-# to /out/install/<firmware>-offline-<date>/. The installer's encryption box
-# is ticked by default, and the test types the passphrase on the Partitions
-# page and at GRUB's prompt on every boot; ENCRYPT=off unticks it, and the
-# screenshots then go to /out/install/<firmware>-unencrypted-<date>/.
+# uefi or secureboot), and the software groups to choose, among science,
+# engineering, developer, gaming and morocco (none by default). With
+# NETWORK=off in the environment, the machine has no network at all, and the
+# screenshots go to /out/install/<firmware>-offline-<date>/. The installer's
+# encryption box is ticked by default, and the test types the passphrase on
+# the Partitions page and at GRUB's prompt on every boot; ENCRYPT=off unticks
+# it, and the screenshots then go to /out/install/<firmware>-unencrypted-<date>/.
 #
 # The installer is driven with the keyboard and the mouse, at positions
 # measured on its pages at the live desktop's size, 1280 by 800. The guest
@@ -35,7 +35,7 @@ for group in "${groups[@]}"; do
 		listing { exit }
 	' "/src/packages/calamares-settings-${DISTRO_ID}/calamares/modules/packagechooser.conf")
 	if [ "${#found[@]}" -eq 0 ]; then
-		echo "Unknown software group: ${group} (use essentials, developer, engineering or morocco)" >&2
+		echo "Unknown software group: ${group} (use science, engineering, developer, gaming or morocco)" >&2
 		exit 2
 	fi
 	group_packages+=("${found[@]}")
@@ -177,7 +177,7 @@ click 1008 677
 sleep 10
 
 # The software page: the first group by a click, the others by Ctrl+click.
-declare -A row=([essentials]=151 [developer]=168 [engineering]=185 [morocco]=202)
+declare -A row=([science]=151 [engineering]=168 [developer]=185 [gaming]=202 [morocco]=219)
 first=1
 for group in "${groups[@]}"; do
 	if [ "${first}" = 1 ]; then

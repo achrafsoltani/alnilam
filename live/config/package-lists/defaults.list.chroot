@@ -12,3 +12,7 @@ ufw unattended-upgrades
 # offers.
 vlc fonts-crosextra-carlito fonts-crosextra-caladea
 flatpak plasma-discover-backend-flatpak
+
+# More everyday tools: FFmpeg, to convert audio and video; Skanpage, to scan
+# documents; and unrar-free, to extract RAR archives.
+ffmpeg skanpage unrar-free

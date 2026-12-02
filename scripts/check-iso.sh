@@ -212,7 +212,7 @@ fi
 # the kernel's settings that alnilam-base adds; and Flathub's remote, whose
 # key must be Flathub's own.
 for package in ufw unattended-upgrades vlc fonts-crosextra-carlito fonts-crosextra-caladea \
-	flatpak plasma-discover-backend-flatpak; do
+	flatpak plasma-discover-backend-flatpak ffmpeg skanpage unrar-free; do
 	if grep -q "^${package}[[:space:]]" "${tmp}/filesystem.packages"; then
 		pass "the live system has ${package}"
 	else
@@ -263,6 +263,18 @@ has_line "etc/calamares/branding/${DISTRO_ID}/branding.desc" "    bootloaderEntr
 has_line "etc/calamares/branding/${DISTRO_ID}/branding.desc" "    versionedName:       ${DISTRO_NAME} ${DISTRO_VERSION}"
 has_line etc/calamares/modules/bootloader.conf "efiBootloaderId: \"${DISTRO_ID}\""
 has_line etc/calamares/modules/packages.conf "skip_if_no_internet: true"
+# The software page: Simple desktop and the five groups, each with its card in
+# the branding folder, since a missing card leaves the page without a picture.
+for id in '""' science engineering developer gaming morocco; do
+	has_line etc/calamares/modules/packagechooser.conf "    - id: ${id}"
+done
+for card in $(system_file etc/calamares/modules/packagechooser.conf | sed -n 's/^ *screenshot: "\(.*\)"$/\1/p'); do
+	if unsquashfs -lls "${squashfs}" "etc/calamares/branding/${DISTRO_ID}/${card}" 2> /dev/null | grep -q "/${card}$"; then
+		pass "the software page's ${card} is in the branding folder"
+	else
+		fail "the software page's ${card} is missing from the branding folder"
+	fi
+done
 # The partition module: encryption ticked by default, LUKS1, and no other
 # setting, so that Calamares' own defaults, its swap among them, still apply.
 for line in "enableLuksAutomatedPartitioning: true" "preCheckEncryption: true" "luksGeneration: luks1"; do
