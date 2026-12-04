@@ -10,12 +10,6 @@
       <stop offset="0" stop-color="#17345F"/>
       <stop offset="1" stop-color="#0B1B33"/>
     </radialGradient>
-    <linearGradient id="thread" gradientUnits="userSpaceOnUse" x1="64" y1="398" x2="448" y2="114">
-      <stop offset="0" stop-color="#E8B547" stop-opacity="0"/>
-      <stop offset="0.18" stop-color="#E8B547"/>
-      <stop offset="0.82" stop-color="#E8B547"/>
-      <stop offset="1" stop-color="#E8B547" stop-opacity="0"/>
-    </linearGradient>
     <radialGradient id="glow">
       <stop offset="0" stop-color="#7FB8FF" stop-opacity="0.8"/>
       <stop offset="0.4" stop-color="#7FB8FF" stop-opacity="0.28"/>
@@ -29,14 +23,20 @@
   <!-- The logo for dark backgrounds (alnilam-logo-dark.svg), 300 units wide -->
   <g transform="translate(170 40) scale(0.365854)">
     <g transform="translate(8 8) scale(0.59375)">
-      <line x1="64" y1="398" x2="448" y2="114" stroke="url(#thread)" stroke-width="6" stroke-linecap="round"/>
-      <circle cx="256" cy="256" r="150" fill="url(#glow)"/>
-      <circle cx="146" cy="338" r="44" fill="url(#glow)"/>
-      <circle cx="366" cy="174" r="38" fill="url(#glow)"/>
-      <circle cx="146" cy="338" r="17" fill="#F5F8FF"/>
-      <circle cx="366" cy="174" r="14" fill="#F5F8FF"/>
-      <path d="M256 152 Q270 242 360 256 Q270 270 256 360 Q242 270 152 256 Q242 242 256 152 Z" fill="#F5F8FF"/>
-      <circle cx="256" cy="256" r="16" fill="#FFFFFF"/>
+      <line x1="134.13" y1="346.13" x2="377.87" y2="165.87" stroke="#E8B547" stroke-width="5"/>
+      <g transform="translate(256 256) scale(0.78) translate(-256 -256)">
+        <circle cx="256" cy="256" r="150" fill="url(#glow)"/>
+        <circle cx="146" cy="338" r="44" fill="url(#glow)"/>
+        <circle cx="366" cy="174" r="38" fill="url(#glow)"/>
+        <circle cx="146" cy="338" r="17" fill="#F5F8FF"/>
+        <circle cx="366" cy="174" r="14" fill="#F5F8FF"/>
+        <path d="M256 152 Q270 242 360 256 Q270 270 256 360 Q242 270 152 256 Q242 242 256 152 Z" fill="#F5F8FF"/>
+        <circle cx="256" cy="256" r="16" fill="#FFFFFF"/>
+      </g>
+      <g fill="none" stroke="#E8B547" stroke-width="24" stroke-linejoin="round">
+        <rect x="106.09" y="106.09" width="299.82" height="299.82"/>
+        <rect x="106.09" y="106.09" width="299.82" height="299.82" transform="rotate(45 256 256)"/>
+      </g>
     </g>
     <text x="330" y="212" font-family="Inter Display" font-weight="600" font-size="148" fill="#F5F8FF">aln&#x131;lam</text>
     <path d="M550 86 Q554 102 570 106 Q554 110 550 126 Q546 110 530 106 Q546 102 550 86 Z" fill="#7FB8FF"/>

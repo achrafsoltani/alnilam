@@ -14,11 +14,13 @@ The name fits the project in two ways. A distribution strings many packages toge
 
 ## The mark
 
-The mark shows the three stars of Orion's Belt strung on a gold thread. Alnilam, at the centre, is a four-pointed star; Alnitak, lower left, and Mintaka, upper right, are pearls. The stars sit where they appear from the Northern Hemisphere when Orion is near the meridian, with Mintaka on the right. Their sizes follow their real brightness: Alnilam is the brightest of the three at magnitude 1.69, Alnitak shines at 1.77 and Mintaka at 2.23. On dark backgrounds the stars shine white with a blue glow, after Alnilam's colour as a blue supergiant. On light backgrounds Alnilam is blue and the pearls are night blue.
+The mark shows the three stars of Orion's Belt strung on a gold thread inside an eight-pointed star. Alnilam, at the centre, is a four-pointed star; Alnitak, lower left, and Mintaka, upper right, are pearls. The stars sit where they appear from the Northern Hemisphere when Orion is near the meridian, with Mintaka on the right. Their sizes follow their real brightness: Alnilam is the brightest of the three at magnitude 1.69, Alnitak shines at 1.77 and Mintaka at 2.23. On dark backgrounds the stars shine white with a blue glow, after Alnilam's colour as a blue supergiant. On light backgrounds Alnilam is blue and the pearls are night blue.
+
+The eight-pointed star is drawn in saffron gold as two squares, one turned by 45 degrees, and the thread is tied to it at both ends, so that the Belt hangs inside it. Eight-pointed stars are among the motifs of zellij, the mosaic tilework found in the architecture of Morocco; remains of one survive in the fourteenth-century Marinid ruins of Chellah, in Rabat.
 
 In the wordmark, the dot of the "i" is a small four-pointed star, which ties the word to the mark.
 
-The angle of the thread is the sky's own. On a chart of the sky drawn north up and east to the left, the line from Alnitak to Mintaka rises to the right at 36.9 degrees; the logo's thread rises at 36.5.
+The angle of the thread is the sky's own. On a chart of the sky drawn north up and east to the left, the line from Alnitak to Mintaka rises to the right at 36.9 degrees; the logo's thread rises at 36.5. It therefore crosses the eight-pointed star at an angle of its own, rather than along one of the star's diagonals.
 
 ## The wallpaper and the boot menu
 
@@ -49,8 +51,8 @@ Alnilam shows the flag of Morocco beside its own marks, never inside them. `flag
 | Alnilam blue | `#7FB8FF` | The glows and the i's star on dark backgrounds |
 | Deep Alnilam blue | `#3D7FD9` | Alnilam, its glow and the i's star on light backgrounds |
 | Starlight | `#F5F8FF` | The stars and the wordmark on dark backgrounds |
-| Saffron gold | `#E8B547` | The thread on dark backgrounds |
-| Deep saffron gold | `#B8862A` | The thread on light backgrounds |
+| Saffron gold | `#E8B547` | The eight-pointed star and the thread on dark backgrounds |
+| Deep saffron gold | `#B8862A` | The eight-pointed star and the thread on light backgrounds |
 | Betelgeuse | `#FFB36B` | Betelgeuse's glow, in the wallpaper only |
 
 ## Typography
@@ -98,5 +100,7 @@ The brand's masters and exports are licensed under the Creative Commons Attribut
 - [List of stars in Orion](https://en.wikipedia.org/wiki/List_of_stars_in_Orion) on Wikipedia, for the positions (J2000) and magnitudes of the wallpaper's other stars.
 
 - [Alnilam](https://kids.britannica.com/students/article/Alnilam/309791) in Britannica, for the name's meaning.
+
+- [Zellij](https://en.wikipedia.org/wiki/Zellij) on Wikipedia, for the eight-pointed stars of zellij and their remains at Chellah.
 
 - [نظام](https://en.wiktionary.org/wiki/%D9%86%D8%B8%D8%A7%D9%85) on Wiktionary, for the modern meanings of the Arabic word.

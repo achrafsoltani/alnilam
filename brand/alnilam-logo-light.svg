@@ -1,12 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="820" height="320" viewBox="0 0 820 320">
   <title>Alnilam logo, for light backgrounds</title>
   <defs>
-    <linearGradient id="thread" gradientUnits="userSpaceOnUse" x1="64" y1="398" x2="448" y2="114">
-      <stop offset="0" stop-color="#B8862A" stop-opacity="0"/>
-      <stop offset="0.18" stop-color="#B8862A"/>
-      <stop offset="0.82" stop-color="#B8862A"/>
-      <stop offset="1" stop-color="#B8862A" stop-opacity="0"/>
-    </linearGradient>
     <radialGradient id="glow">
       <stop offset="0" stop-color="#3D7FD9" stop-opacity="0.35"/>
       <stop offset="0.4" stop-color="#3D7FD9" stop-opacity="0.12"/>
@@ -14,13 +8,19 @@
     </radialGradient>
   </defs>
 
-  <!-- The mark: the 512-unit icon drawing, scaled to 304 units -->
+  <!-- The mark: the 512-unit icon drawing, without its background, scaled to 304 units -->
   <g transform="translate(8 8) scale(0.59375)">
-    <line x1="64" y1="398" x2="448" y2="114" stroke="url(#thread)" stroke-width="6" stroke-linecap="round"/>
-    <circle cx="256" cy="256" r="150" fill="url(#glow)"/>
-    <circle id="alnitak" cx="146" cy="338" r="17" fill="#0B1B33"/>
-    <circle id="mintaka" cx="366" cy="174" r="14" fill="#0B1B33"/>
-    <path id="alnilam" d="M256 152 Q270 242 360 256 Q270 270 256 360 Q242 270 152 256 Q242 242 256 152 Z" fill="#3D7FD9"/>
+    <line x1="134.13" y1="346.13" x2="377.87" y2="165.87" stroke="#B8862A" stroke-width="5"/>
+    <g transform="translate(256 256) scale(0.78) translate(-256 -256)">
+      <circle cx="256" cy="256" r="150" fill="url(#glow)"/>
+      <circle id="alnitak" cx="146" cy="338" r="17" fill="#0B1B33"/>
+      <circle id="mintaka" cx="366" cy="174" r="14" fill="#0B1B33"/>
+      <path id="alnilam" d="M256 152 Q270 242 360 256 Q270 270 256 360 Q242 270 152 256 Q242 242 256 152 Z" fill="#3D7FD9"/>
+    </g>
+    <g id="star" fill="none" stroke="#B8862A" stroke-width="24" stroke-linejoin="round">
+      <rect x="106.09" y="106.09" width="299.82" height="299.82"/>
+      <rect x="106.09" y="106.09" width="299.82" height="299.82" transform="rotate(45 256 256)"/>
+    </g>
   </g>
 
   <!-- The wordmark, in Inter Display SemiBold, with a star for the dot of the i -->
