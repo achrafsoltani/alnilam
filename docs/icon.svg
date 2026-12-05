@@ -1,15 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
-  <title>Alnilam icon: the three stars of Orion's Belt strung on a thread, with Alnilam shining at the centre</title>
+  <title>Alnilam icon: the three stars of Orion's Belt strung on a thread inside an eight-pointed star, with Alnilam shining at the centre</title>
   <defs>
     <linearGradient id="night" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#17345F"/>
       <stop offset="1" stop-color="#0B1B33"/>
-    </linearGradient>
-    <linearGradient id="thread" gradientUnits="userSpaceOnUse" x1="64" y1="398" x2="448" y2="114">
-      <stop offset="0" stop-color="#E8B547" stop-opacity="0"/>
-      <stop offset="0.18" stop-color="#E8B547"/>
-      <stop offset="0.82" stop-color="#E8B547"/>
-      <stop offset="1" stop-color="#E8B547" stop-opacity="0"/>
     </linearGradient>
     <radialGradient id="glow">
       <stop offset="0" stop-color="#7FB8FF" stop-opacity="0.8"/>
@@ -21,21 +15,34 @@
   <!-- Night sky -->
   <rect width="512" height="512" rx="112" fill="url(#night)"/>
 
-  <!-- The thread on which the Belt's stars are strung, like pearls -->
-  <line x1="64" y1="398" x2="448" y2="114" stroke="url(#thread)" stroke-width="6" stroke-linecap="round"/>
+  <!-- The thread on which the Belt's stars are strung, like pearls, at the
+       sky's angle of 36.5 degrees. Its ends lie on the centre lines of the
+       eight-pointed star's strokes, which cover them: the thread is tied to
+       the star. -->
+  <line x1="134.13" y1="346.13" x2="377.87" y2="165.87" stroke="#E8B547" stroke-width="5"/>
 
-  <!-- Glows -->
-  <circle cx="256" cy="256" r="150" fill="url(#glow)"/>
-  <circle cx="146" cy="338" r="44" fill="url(#glow)"/>
-  <circle cx="366" cy="174" r="38" fill="url(#glow)"/>
+  <!-- The Belt, drawn on the same 512-unit grid and scaled to 0.78 about the
+       centre, so that it hangs inside the star -->
+  <g transform="translate(256 256) scale(0.78) translate(-256 -256)">
+    <!-- Glows -->
+    <circle cx="256" cy="256" r="150" fill="url(#glow)"/>
+    <circle cx="146" cy="338" r="44" fill="url(#glow)"/>
+    <circle cx="366" cy="174" r="38" fill="url(#glow)"/>
 
-  <!-- Alnitak, lower left, and Mintaka, upper right, as pearls -->
-  <circle id="alnitak" cx="146" cy="338" r="17" fill="#F5F8FF"/>
-  <circle id="mintaka" cx="366" cy="174" r="14" fill="#F5F8FF"/>
+    <!-- Alnitak, lower left, and Mintaka, upper right, as pearls -->
+    <circle id="alnitak" cx="146" cy="338" r="17" fill="#F5F8FF"/>
+    <circle id="mintaka" cx="366" cy="174" r="14" fill="#F5F8FF"/>
 
-  <!-- Alnilam, the central star and the brightest of the three (magnitude 1.69,
-       against 1.77 for Alnitak and 2.23 for Mintaka), hence the sizes -->
+    <!-- Alnilam, the central star and the brightest of the three (magnitude 1.69,
+         against 1.77 for Alnitak and 2.23 for Mintaka), hence the sizes -->
+    <path id="alnilam" d="M256 152 Q270 242 360 256 Q270 270 256 360 Q242 270 152 256 Q242 242 256 152 Z" fill="#F5F8FF"/>
+    <circle cx="256" cy="256" r="16" fill="#FFFFFF"/>
+  </g>
 
-  <path id="alnilam" d="M256 152 Q270 242 360 256 Q270 270 256 360 Q242 270 152 256 Q242 242 256 152 Z" fill="#F5F8FF"/>
-  <circle cx="256" cy="256" r="16" fill="#FFFFFF"/>
+  <!-- The eight-pointed star: two squares, one turned by 45 degrees, whose
+       corners lie 212 units from the centre -->
+  <g id="star" fill="none" stroke="#E8B547" stroke-width="24" stroke-linejoin="round">
+    <rect x="106.09" y="106.09" width="299.82" height="299.82"/>
+    <rect x="106.09" y="106.09" width="299.82" height="299.82" transform="rotate(45 256 256)"/>
+  </g>
 </svg>
