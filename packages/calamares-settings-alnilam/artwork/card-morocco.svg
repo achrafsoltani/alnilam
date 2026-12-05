@@ -1,10 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400">
-  <title>Software page: language support for Morocco (an eight-pointed star of Moroccan geometric design)</title>
+  <title>Software page: language support for Morocco (the flag of Morocco)</title>
   <defs><linearGradient id="night" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17345F"/><stop offset="1" stop-color="#0B1B33"/></linearGradient></defs>
   <rect width="600" height="400" fill="url(#night)"/>
-  <g fill="none" stroke="#E8B547" stroke-width="8" stroke-linejoin="round">
-    <rect x="224" y="124" width="152" height="152"/>
-    <rect x="224" y="124" width="152" height="152" transform="rotate(45 300 200)"/>
-  </g>
-  <circle cx="300" cy="200" r="34" fill="none" stroke="#F5F8FF" stroke-width="8"/>
+  <!-- The flag of Morocco, whole and in its proportions: brand/flag-morocco.svg,
+       900 by 600, scaled to 300 by 200 at the card's centre -->
+  <svg x="150" y="100" width="300" height="200" viewBox="0 0 900 600">
+    <rect width="900" height="600" fill="#C1272D"/>
+    <path d="M 450 173.083 L 524.6 402.678 L 329.294 260.78 L 570.706 260.78 L 375.4 402.678 Z" fill="none" stroke="#006233" stroke-width="14.266" stroke-linejoin="miter" stroke-miterlimit="4"/>
+  </svg>
 </svg>
