@@ -5,9 +5,11 @@
 # /out/install/<firmware>-<date>/. Runs inside the tester container, where /src
 # is the repository and /out holds the image. Arguments: the firmware (bios,
 # uefi or secureboot), and the software groups to choose, among science,
-# engineering, developer, gaming and morocco (none by default). With
-# NETWORK=off in the environment, the machine has no network at all, and the
-# screenshots go to /out/install/<firmware>-offline-<date>/. The installer's
+# engineering, developer, gaming and morocco (none by default); with the
+# network, the test fails if the first two packages of a chosen group are
+# missing from the installed system. With NETWORK=off in the environment, the
+# machine has no network at all, and the screenshots go to
+# /out/install/<firmware>-offline-<date>/. The installer's
 # encryption box is ticked by default, and the test types the passphrase on
 # the Partitions page and at GRUB's prompt on every boot; ENCRYPT=off unticks
 # it, and the screenshots then go to /out/install/<firmware>-unencrypted-<date>/.
@@ -236,7 +238,23 @@ check_installed() {
 	press ret
 	sleep 20
 	snap "$1-packages"
+	# With the network, the chosen groups' packages must be installed. The
+	# installer skips them without stopping when its internet check fails
+	# (skip_if_no_internet), and a photograph shows that only to whoever reads
+	# it, so the guest also reports each package to the serial port.
+	if [ "${network}" = on ] && [ "${#group_packages[@]}" -gt 0 ]; then
+		type_text "(echo; for p in ${group_packages[*]}; do if dpkg -s \$p 2> /dev/null | grep -q 'Status: install ok installed'; then echo $1-ok \$p.; else echo $1-missing \$p.; fi; done) | sudo tee /dev/ttyS0 > /dev/null"
+		press ret
+		sleep 30
+		local p
+		for p in "${group_packages[@]}"; do
+			if ! grep -q -F "$1-ok ${p}." "${serial}"; then
+				missing+=("${p} ($1 boot)")
+			fi
+		done
+	fi
 }
+missing=()
 
 # Photographs the first seconds of a boot, where GRUB shows its menu. On an
 # encrypted disk the menu waits for the disk's key, so the photographs last
@@ -303,3 +321,7 @@ terminal
 check_installed second
 stop
 echo "Screenshots in ${dir}"
+if [ "${#missing[@]}" -gt 0 ]; then
+	echo "Chosen but not installed: ${missing[*]}" >&2
+	exit 1
+fi
