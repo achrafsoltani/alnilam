@@ -30,8 +30,10 @@ for card in none science engineering developer gaming morocco; do
 	rsvg-convert -w 600 -h 400 "artwork/card-${card}.svg" -o "${out}/card-${card}.png"
 done
 
-# The branding. bootloaderEntryName also names GRUB: the grubcfg job writes
-# it into GRUB_DISTRIBUTOR. The project has no website yet, so no URLs.
+# The branding. The product name and the versioned name are the full name; the
+# short ones are the short name. bootloaderEntryName also names GRUB: the
+# grubcfg job writes it into GRUB_DISTRIBUTOR, to which Debian's menu adds
+# "GNU/Linux". The project has no website yet, so no URLs.
 cat > "${out}/branding.desc" <<EOF
 ---
 componentName:   alnilam
@@ -41,11 +43,11 @@ windowExpanding: normal
 windowSize: 800px,580px
 windowPlacement: center
 strings:
-    productName:         ${DISTRO_NAME}
+    productName:         ${DISTRO_FULL_NAME}
     shortProductName:    ${DISTRO_NAME}
     version:             ${DISTRO_VERSION}
     shortVersion:        ${DISTRO_VERSION}
-    versionedName:       ${DISTRO_NAME} ${DISTRO_VERSION}
+    versionedName:       ${DISTRO_FULL_NAME} ${DISTRO_VERSION}
     shortVersionedName:  ${DISTRO_NAME} ${DISTRO_VERSION}
     bootloaderEntryName: ${DISTRO_NAME}
 sidebar: widget

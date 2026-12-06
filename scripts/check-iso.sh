@@ -136,7 +136,7 @@ links_to() {
 # The system's identity: os-release, as alnilam-base installs it and as the
 # chroot hook copies it for the live image, with Debian's copy kept aside;
 # the dpkg vendor; and the two diversions that the packages make.
-for line in "NAME=\"${DISTRO_NAME}\"" "VERSION_ID=\"${DISTRO_VERSION}\"" "ID=${DISTRO_ID}" \
+for line in "NAME=\"${DISTRO_FULL_NAME}\"" "VERSION_ID=\"${DISTRO_VERSION}\"" "ID=${DISTRO_ID}" \
 	"ID_LIKE=debian" "VERSION_CODENAME=${DEBIAN_SUITE}" "IMAGE_ID=live"; do
 	has_line etc/os-release "${line}"
 done
@@ -183,28 +183,29 @@ fi
 # The text console's greetings, which the 9020 chroot hook writes. agetty
 # replaces \S in /etc/issue with os-release's PRETTY_NAME; /etc/issue.net
 # names the system; /etc/motd is Debian's notice with the system's name, and
-# must name Debian no more, even if Debian rewords its notice.
-has_line etc/os-release "PRETTY_NAME=\"${DISTRO_NAME} ${DISTRO_VERSION}\""
+# must name Debian no more, even if Debian rewords its notice. The name is the
+# full one, which os-release's NAME gives.
+has_line etc/os-release "PRETTY_NAME=\"${DISTRO_FULL_NAME} ${DISTRO_VERSION}\""
 if cmp -s <(system_file etc/issue) <(printf '\\S \\n \\l\n\n'); then
 	pass "/etc/issue greets with os-release's name: \S \n \l"
 else
 	fail "/etc/issue is not \S \n \l followed by an empty line"
 fi
-if cmp -s <(system_file etc/issue.net) <(printf '%s\n' "${DISTRO_NAME}"); then
-	pass "/etc/issue.net names ${DISTRO_NAME}"
+if cmp -s <(system_file etc/issue.net) <(printf '%s\n' "${DISTRO_FULL_NAME}"); then
+	pass "/etc/issue.net names ${DISTRO_FULL_NAME}"
 else
-	fail "/etc/issue.net does not name ${DISTRO_NAME} alone"
+	fail "/etc/issue.net does not name ${DISTRO_FULL_NAME} alone"
 fi
 motd="$(system_file etc/motd)"
-if [ "${motd}" = "$(system_file usr/share/base-files/motd | sed "s|Debian GNU/Linux|${DISTRO_NAME}|g")" ]; then
-	pass "/etc/motd is Debian's notice in ${DISTRO_NAME}'s name"
+if [ "${motd}" = "$(system_file usr/share/base-files/motd | sed "s|Debian GNU/Linux|${DISTRO_FULL_NAME}|g")" ]; then
+	pass "/etc/motd is Debian's notice in ${DISTRO_FULL_NAME}'s name"
 else
-	fail "/etc/motd is not Debian's notice in ${DISTRO_NAME}'s name"
+	fail "/etc/motd is not Debian's notice in ${DISTRO_FULL_NAME}'s name"
 fi
-if grep -Fq "${DISTRO_NAME}" <<< "${motd}" && ! grep -Fq Debian <<< "${motd}"; then
-	pass "/etc/motd names ${DISTRO_NAME}, not Debian"
+if grep -Fq "${DISTRO_FULL_NAME}" <<< "${motd}" && ! grep -Fq Debian <<< "${motd}"; then
+	pass "/etc/motd names ${DISTRO_FULL_NAME}, not Debian"
 else
-	fail "/etc/motd does not name ${DISTRO_NAME}, or still names Debian"
+	fail "/etc/motd does not name ${DISTRO_FULL_NAME}, or still names Debian"
 fi
 
 # Security and everyday defaults (defaults.list.chroot and the answers in
@@ -260,7 +261,8 @@ for job in packagechooser grub-debconf efi-redirect remove-live; do
 	has_line etc/calamares/settings.conf "  - ${job}"
 done
 has_line "etc/calamares/branding/${DISTRO_ID}/branding.desc" "    bootloaderEntryName: ${DISTRO_NAME}"
-has_line "etc/calamares/branding/${DISTRO_ID}/branding.desc" "    versionedName:       ${DISTRO_NAME} ${DISTRO_VERSION}"
+has_line "etc/calamares/branding/${DISTRO_ID}/branding.desc" "    productName:         ${DISTRO_FULL_NAME}"
+has_line "etc/calamares/branding/${DISTRO_ID}/branding.desc" "    versionedName:       ${DISTRO_FULL_NAME} ${DISTRO_VERSION}"
 has_line etc/calamares/modules/bootloader.conf "efiBootloaderId: \"${DISTRO_ID}\""
 has_line etc/calamares/modules/packages.conf "skip_if_no_internet: true"
 # The software page: Simple desktop and the five groups, each with its card in
@@ -403,11 +405,11 @@ else
 	fail "the initrd lacks the ${DISTRO_NAME} boot splash"
 fi
 
-# The medium describes itself as Alnilam, and the GRUB menu has no title over
-# the logo.
+# The medium describes itself by the system's full name, and the GRUB menu has
+# no title over the logo.
 extract /.disk/info "${tmp}/info"
-if [[ "$(head -n 1 "${tmp}/info")" == "${DISTRO_NAME} ${DISTRO_VERSION} "* ]]; then
-	pass "/.disk/info names ${DISTRO_NAME} ${DISTRO_VERSION}"
+if [[ "$(head -n 1 "${tmp}/info")" == "${DISTRO_FULL_NAME} ${DISTRO_VERSION} "* ]]; then
+	pass "/.disk/info names ${DISTRO_FULL_NAME} ${DISTRO_VERSION}"
 else
 	fail "/.disk/info says: $(head -n 1 "${tmp}/info")"
 fi

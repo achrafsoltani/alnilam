@@ -12,6 +12,8 @@ The name fits the project in two ways. A distribution strings many packages toge
 
 > **Note:** In modern Arabic, نظام (*niẓām*) means "system" or "order", which suits an operating system, but it also means "regime". In Arabic script, write the name as a transliteration of "Alnilam" rather than as النظام.
 
+The system's full name is Alnilam Linux. Write it in full in titles and at its first mention, and Alnilam alone after that; identifiers, such as the names of packages and folders, keep the lowercase `alnilam`. The logo's wordmark reads Alnilam.
+
 ## The mark
 
 The mark shows the three stars of Orion's Belt strung on a gold thread inside an eight-pointed star. Alnilam, at the centre, is a four-pointed star; Alnitak, lower left, and Mintaka, upper right, are pearls. The stars sit where they appear from the Northern Hemisphere when Orion is near the meridian, with Mintaka on the right. Their sizes follow their real brightness: Alnilam is the brightest of the three at magnitude 1.69, Alnitak shines at 1.77 and Mintaka at 2.23. On dark backgrounds the stars shine white with a blue glow, after Alnilam's colour as a blue supergiant. On light backgrounds Alnilam is blue and the pearls are night blue.

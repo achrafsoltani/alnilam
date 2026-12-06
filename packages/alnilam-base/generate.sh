@@ -27,9 +27,10 @@ mkdir -p "${base}/usr/lib" "${base}/etc/dpkg/origins" "${base}/etc/skel/.config"
 # os-release(5). VERSION_CODENAME stays Debian's suite, because instructions
 # for third-party repositories build their apt lines from it; ID_LIKE says
 # that the system behaves like Debian. LOGO names the icon installed below.
+# NAME is the full name, as Debian's is "Debian GNU/Linux".
 cat > "${base}/usr/lib/os-release" <<EOF
-PRETTY_NAME="${DISTRO_NAME} ${DISTRO_VERSION}"
-NAME="${DISTRO_NAME}"
+PRETTY_NAME="${DISTRO_FULL_NAME} ${DISTRO_VERSION}"
+NAME="${DISTRO_FULL_NAME}"
 VERSION_ID="${DISTRO_VERSION}"
 VERSION="${DISTRO_VERSION}"
 VERSION_CODENAME=${DEBIAN_SUITE}

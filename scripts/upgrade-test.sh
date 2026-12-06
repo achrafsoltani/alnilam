@@ -213,7 +213,7 @@ done
 for report in upgrade rebooted; do
 	has "${report}" "os-release is still diverted by ${DISTRO_ID}-base (${report})" "^diversion of /usr/lib/os-release to /usr/lib/os-release\\.debian by ${DISTRO_ID}-base\$"
 	has "${report}" "Plymouth's defaults are still diverted by ${DISTRO_ID}-artwork (${report})" "^diversion of /usr/share/plymouth/plymouthd\\.defaults to /usr/share/plymouth/plymouthd\\.defaults\\.debian by ${DISTRO_ID}-artwork\$"
-	has "${report}" "the system is still named ${DISTRO_NAME} (${report})" "^/usr/lib/os-release:NAME=\"${DISTRO_NAME}\"\$"
+	has "${report}" "the system is still named ${DISTRO_FULL_NAME} (${report})" "^/usr/lib/os-release:NAME=\"${DISTRO_FULL_NAME}\"\$"
 done
 has rebooted "the upgraded system booted again, with ${DISTRO_ID}-base ${DISTRO_VERSION}+test1" "^VERSION ${DISTRO_ID}-base ${version}\\+test1\$"
 

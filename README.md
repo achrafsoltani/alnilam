@@ -1,14 +1,14 @@
 ![Alnilam](brand/exports/alnilam-logo-light.png)
 
-# Alnilam
+# Alnilam Linux
 
-Alnilam is a versatile Moroccan Linux system, built on Debian 13 "trixie" with the KDE Plasma desktop and secured by default, for students, teachers, scientists and engineers, and for everyday work, study and media; for people moving from Windows. It is in early development and has no release yet.
+Alnilam Linux is a versatile Moroccan Linux system, built on Debian 13 "trixie" with the KDE Plasma desktop and secured by default, for students, teachers, scientists and engineers, and for everyday work, study and media; for people moving from Windows. It is in early development and has no release yet.
 
 The project's website, <https://achrafsoltani.github.io/alnilam/>, shows the system in screenshots, from the boot menu to the installed desktop.
 
 ## About the name
 
-Alnilam is the central star of Orion's Belt. Its name comes from the Arabic *al-niẓām*, "the string of pearls", after the Belt's three stars standing in a row like pearls on a string. A distribution strings many packages into one arrangement, and the name honours the Arabic astronomy behind so many star names, which suits a Moroccan system. The logo shows the Belt on a gold thread, with Alnilam at its centre. The full story, and how to use the brand, is in [brand/README.md](brand/README.md).
+Alnilam Linux is named after Alnilam, the central star of Orion's Belt. The star's name comes from the Arabic *al-niẓām*, "the string of pearls", after the Belt's three stars standing in a row like pearls on a string. A distribution strings many packages into one arrangement, and the name honours the Arabic astronomy behind so many star names, which suits a Moroccan system. The logo shows the Belt on a gold thread, with Alnilam at its centre. The full story, and how to use the brand, is in [brand/README.md](brand/README.md).
 
 ## Building the live image
 
@@ -90,3 +90,5 @@ Alnilam's scripts, packages and configuration are free software: you can redistr
 ## Relationship with Debian
 
 Alnilam is based on Debian and installs Debian's packages unmodified, from Debian's own mirrors, together with the packages built from this repository: `alnilam-base` and `alnilam-artwork`, `alnilam-archive-keyring` when the image has a repository, and, on the live image only, the installer's settings. It is an independent project, neither affiliated with nor endorsed by the Debian project.
+
+Linux® is the registered trademark of Linus Torvalds in the U.S. and other countries.
